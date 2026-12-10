@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonts on the Web in 2026</title>
+<meta name="description" content="A census of web typography in 2026, run on the HTTP Archive’s July 2026 crawl of 11.6 million desktop and 15.5 million mobile pages.">
+<meta name="author" content="Charles Berret">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fonts on the Web in 2026">
+<meta property="og:description" content="A census of web typography in 2026, run on the HTTP Archive’s July 2026 crawl of 11.6 million desktop and 15.5 million mobile pages.">
+<meta name="theme-color" content="#e7e9ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the report</a>
+
+<header class="masthead">
+<div class="masthead-inner">
+<p class="kicker"><span class="kicker-strong">Report</span> <span class="kicker-muted">HTTP Archive · July 2026 crawl</span></p>
+<h1 class="title">Fonts on the Web in 2026</h1>
+<p class="deck">A census of web typography in 2026, run on the HTTP Archive’s July 2026 crawl of 11.6 million desktop and 15.5 million mobile pages.</p>
+<p class="byline"><span class="byline-author">Charles Berret</span> <span class="byline-meta">October 27, 2026</span> <span class="byline-version">Draft v10</span></p>
+<ul class="stats" aria-label="Summary statistics">
+<li class="stat"><span class="stat-figure">50<span class="stat-unit">%</span></span><span class="stat-label">of mobile pages load a variable font (48.7% desktop)</span></li>
+<li class="stat"><span class="stat-figure">71<span class="stat-unit">%</span></span><span class="stat-label">of desktop pages self-host at least one font</span></li>
+<li class="stat"><span class="stat-figure">37<span class="stat-unit">%</span></span><span class="stat-label">of desktop pages get their only <code>unicode-range</code> subsetting from Google’s generated CSS</span></li>
+<li class="stat"><span class="stat-figure">0<span class="stat-unit">%</span></span><span class="stat-label">measurable adoption of Incremental Font Transfer</span></li>
+</ul>
+
+</div>
+</header>
+
+<div class="page">
+<aside class="sidebar">
+<details class="toc toc-compact">
+<summary>Contents</summary>
+<nav aria-label="Contents">
+<ol class="toc-list">
+<li><a href="#introduction">Introduction</a>
+<ol><li><a href="#methodology-note">Methodology note: measurement units</a></li></ol></li>
+<li><a href="#font-delivery">Font delivery</a>
+<ol>
+<li><a href="#regional-self-hosting">Regional self-hosting</a></li>
+<li><a href="#google-fonts-page-share">Google Fonts page share</a></li>
+<li><a href="#font-requests-by-host">Font requests by host</a></li>
+</ol></li>
+<li><a href="#formats-sizes-subsetting">Formats, sizes and subsetting</a>
+<ol>
+<li><a href="#format-mix">Format mix</a></li>
+<li><a href="#file-size">File size distribution</a></li>
+<li><a href="#subsetting">Subsetting and Google’s CSS</a></li>
+</ol></li>
+<li><a href="#loading-rendering">Loading and rendering</a>
+<ol>
+<li><a href="#resource-hints">Resource hints</a></li>
+<li><a href="#font-display">font-display values</a></li>
+<li><a href="#metric-overrides">Metric overrides</a></li>
+<li><a href="#local-sources">Local font sources</a></li>
+<li><a href="#hyphenation">Hyphenation and line breaking</a></li>
+</ol></li>
+<li><a href="#families-licenses-scripts">Families, licenses and scripts</a>
+<ol>
+<li><a href="#declared-families">Most declared families</a></li>
+<li><a href="#licenses">Licenses and vendors</a></li>
+<li><a href="#writing-systems">Writing system coverage</a></li>
+</ol></li>
+<li><a href="#opentype">OpenType features</a>
+<ol>
+<li><a href="#layout-features">Layout tables and features</a></li>
+<li><a href="#variable-fonts">Variable fonts</a></li>
+<li><a href="#color-fonts">Color fonts</a></li>
+</ol></li>
+<li><a href="#concentration">Concentration and zero adoption</a></li>
+<li><a href="#recommendations">Recommendations</a></li>
+<li><a href="#future-work">Future work</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#appendix-a">Appendix A: Summary statistics</a></li>
+<li><a href="#appendix-b">Appendix B: Methodology</a></li>
+<li><a href="#notes">Notes</a></li>
+</ol>
+
+</nav>
+</details>
+<nav class="toc toc-full" aria-label="Contents">
+<p class="toc-heading">Contents</p>
+<ol class="toc-list">
+<li><a href="#introduction">Introduction</a>
+<ol><li><a href="#methodology-note">Methodology note: measurement units</a></li></ol></li>
+<li><a href="#font-delivery">Font delivery</a>
+<ol>
+<li><a href="#regional-self-hosting">Regional self-hosting</a></li>
+<li><a href="#google-fonts-page-share">Google Fonts page share</a></li>
+<li><a href="#font-requests-by-host">Font requests by host</a></li>
+</ol></li>
+<li><a href="#formats-sizes-subsetting">Formats, sizes and subsetting</a>
+<ol>
+<li><a href="#format-mix">Format mix</a></li>
+<li><a href="#file-size">File size distribution</a></li>
+<li><a href="#subsetting">Subsetting and Google’s CSS</a></li>
+</ol></li>
+<li><a href="#loading-rendering">Loading and rendering</a>
+<ol>
+<li><a href="#resource-hints">Resource hints</a></li>
+<li><a href="#font-display">font-display values</a></li>
+<li><a href="#metric-overrides">Metric overrides</a></li>
+<li><a href="#local-sources">Local font sources</a></li>
+<li><a href="#hyphenation">Hyphenation and line breaking</a></li>
+</ol></li>
+<li><a href="#families-licenses-scripts">Families, licenses and scripts</a>
+<ol>
+<li><a href="#declared-families">Most declared families</a></li>
+<li><a href="#licenses">Licenses and vendors</a></li>
+<li><a href="#writing-systems">Writing system coverage</a></li>
+</ol></li>
+<li><a href="#opentype">OpenType features</a>
+<ol>
+<li><a href="#layout-features">Layout tables and features</a></li>
+<li><a href="#variable-fonts">Variable fonts</a></li>
+<li><a href="#color-fonts">Color fonts</a></li>
+</ol></li>
+<li><a href="#concentration">Concentration and zero adoption</a></li>
+<li><a href="#recommendations">Recommendations</a></li>
+<li><a href="#future-work">Future work</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#appendix-a">Appendix A: Summary statistics</a></li>
+<li><a href="#appendix-b">Appendix B: Methodology</a></li>
+<li><a href="#notes">Notes</a></li>
+</ol>
+
+</nav>
+</aside>
+<main id="main" class="prose">
+<h2 id="introduction">Introduction</h2>
+<p>This report is a census of web typography in 2026. The annual Web Almanac will not be published this year, so we ran the same analysis independently on the HTTP Archive’s July 2026 crawl, which covers 11.6 million desktop pages and 15.5 million mobile pages. In this year’s crawl, web fonts were found on 88.6% of desktop pages and 87.1% of mobile pages, up by about 0.7 points from 2025. That small gain is the shape of the curve now: a steep rise in the early years, then a plateau. In 2011, when web fonts were still new, nineteen out of twenty pages settled for system fonts. Figure 1 traces the climb since then. Today, web fonts are essential front-end infrastructure: the appearance and performance of nearly nine out of ten sites depends on how web fonts are hosted, formatted, and delivered, whether from a site’s own servers or from a service such as Google Fonts.</p>
+<figure class="figure" id="figure-1">
+<a class="figure-link" href="./assets/figures/fig-01-web-font-adoption.png" title="Open full-size chart"><img src="./assets/figures/fig-01-web-font-adoption.png" alt="Line chart of the share of root pages using web fonts from 2011 to 2026. Desktop rises from 4.3% in 2011 to 88.6% in 2026, and mobile to 87.1%. The climb is steep until about 2020 and then flattens." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 1</span> <strong class="figure-title">Pages using web fonts, 2011–2026.</strong> This dataset counts the share of root pages requesting at least one web font. This fifteen-year span follows web fonts from a new technology to nearly nine in ten pages.</figcaption>
+</figure>
+
+<p>The high prevalence of web fonts forms the backdrop of this year’s report, but it’s not the full story. What about the remaining ~11.4% of pages? Web crawling can’t tell us why a web site isn’t shipping a web font. Deliberate system-font stacks are one candidate (<code>system-ui</code> alone is declared on ~14.5% of pages), and the crawl may also find no web fonts simply due to minimal site designs or broken configurations. But whatever the reason for using them, system fonts are still used on a stubborn share of websites, though this number is slowly dropping every year.</p>
+<p>For web pages still using system fonts, the main drawbacks are not just aesthetic, but also functional. System fonts serve Latin text well because that’s the writing system most were originally designed to serve, but system fonts are not so neutral everywhere in the world. On a computer running Japanese Windows, <code>system-ui</code> resolves to Yu Gothic UI, a face that one contributor to the CSS Working Group’s issue tracker calls “not suitable for long text.”<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> For Urdu or Arabic, the platform’s fallback is where text breaks: shaping fails when the browser suddenly switches fonts in the middle of a word. Firefox has had an open bug report about broken Urdu system fonts since 2016.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> And despite growing coverage of the world’s many writing systems in free web font libraries like Google Fonts, delivery remains harder for some languages than for others. A Latin typeface made for English alone can fit in a few dozen kilobytes, while one for Chinese characters can run to several megabytes, and the web must deliver both without making the reader wait.</p>
+<p>For the pages that do ship web fonts, the question in 2026 is not whether the web uses them, but how, and whether those uses reflect their full potential. The answer comes in three parts.</p>
+<p class="takeaway"><strong>1. Web font practice has settled into the norm, and that shows in how readily new technical features spread.</strong> Variable fonts reached half the web this year: 50.2% of mobile pages and 48.7% of desktop load at least one, up about nine points from 2025. WOFF2 keeps consolidating, <code>font-display: swap</code> keeps winning, and self-hosting holds at about seven pages in ten. For the Latin-script commercial web, web fonts look like a solved problem with settled best practice.</p>
+<p class="takeaway"><strong>2. Supporting all of the world’s writing systems remains a difficult technical problem: in 2026, before Incremental Font Transfer ships in any browser, delivering multi-megabyte files for the largest character sets falls largely to one provider’s subsetting pipeline.</strong> By request count on desktop, the busiest variable-font family is not Roboto but Noto Sans JP, which Google serves in a couple of dozen subset files to every page that uses it. That splitting is the workaround. The Japanese web typography this crawl can see runs largely on Google’s infrastructure, which subsets those enormous fonts so that individual sites don’t have to, and this work evidently scales.</p>
+<p class="takeaway"><strong>3. The technology designed to solve the problem of large font files is Incremental Font Transfer, but adoption remains a measured zero in the leadup to its official release.</strong> The only IFT opt-in so far appears on one site in the full crawl, and even on that site it’s attached to ordinary WOFF2 files rather than incremental ones. We treat that zero as a baseline: a null on every check we ran, measured before any browser ships IFT support, against which next year’s data can be read.</p>
+<p>The rest of this report walks through the evidence underlying these three main takeaway points. We start with how fonts are hosted and shipped, then how pages load them, which families and licenses dominate, and what the font files can do versus what authors actually ask of them. The analysis ends with the scale problem itself, and with why several of our measurements point at the same gap.</p>
+<h3 id="methodology-note">Methodology Note: Measurement Units</h3>
+<p>Every percentage in this report names its denominator. Because the same fact can be measured on the level of web pages, requests, distinct font URLs, or parsed font files, we must explicitly distinguish between these four counting methods and what they mean.</p>
+<ul>
+<li><strong>Pages:</strong> The share of root pages in the July 1, 2026 crawl (about 11.6 million desktop and 15.5 million mobile), following the Web Almanac’s methodology. Unless we say otherwise, a percentage is a share of pages.</li>
+<li><strong>Requests:</strong> The share of all font requests on those pages. A font requested several times counts several times, so this method weights by traffic.</li>
+<li><strong>Distinct font URLs:</strong> The share of unique font file URLs, which counts each file once however many pages use it. We report format mix on this basis for year-over-year comparison, with request shares called out separately (i.e., on desktop, WOFF2 is 68.5% of unique URLs but 83.7% of requests).</li>
+<li><strong>Parsed fonts:</strong> the share of distinct font files whose metadata the crawler could read, which we use for scripts, OpenType tables, and variable-font axes.</li>
+</ul>
+<p>A few definitions and caveats also apply throughout. <em>Self-hosted</em> means served from anywhere other than a recognized font service, so the category includes public CDNs and site builders. In practice, the share of all desktop pages by font source is as follows (the sources overlap, since a page can draw on more than one):</p>
+<ul>
+<li><strong>Own domain</strong>: 54.5% (about three in four of those that self-host)</li>
+<li><strong>Smaller third-party hosts</strong> the classifier doesn’t name: 15.7% (about one in six), including regional platforms, minor site builders, and privacy mirrors</li>
+<li><strong>Public CDNs</strong> such as cdnjs: 3.2%</li>
+<li><strong>Site builders</strong> such as Wix and Shopify: 2.6% and 1.9%, respectively</li>
+</ul>
+<p>Variable-font axis figures distinguish axes <em>present in files</em> from axes <em>set in CSS</em>, and the latter are measured only among the pages that use <code>font-variation-settings</code> at all. Figures derived from CSS have been corrected for the stylesheets our 2026 extraction set aside for size (see Appendix B). A comparison with earlier years is therefore also a comparison across methods, so where a CSS figure fell against 2025 we report the 2026 level and draw no trend from it. The crawl’s CSS parser also stops reading after <code>@layer</code> blocks, so CSS-derived figures are floors. Comparisons with 2022 reach back to a smaller crawl (about 7.3M desktop and 10.3M mobile root pages, against roughly 12M and 15M-plus since 2023), so a few points of movement across that boundary is weaker evidence than the same movement within it. Finally, the crawl covers root pages of popular sites in more than 200 countries and territories, drawn from Chrome’s UX Report (desktop and Android Chrome users only)<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> and loaded from data centers in the United States.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> It probably underrepresents mainland China, where Chrome’s reporting services do not operate, which matters most in the section on scripts. By declared language, about three in four root pages are in a Latin-script language. Appendix B gives the mix by language and country.</p>
+<h2 id="font-delivery">Font Delivery: Self-Hosting and Third-Party Services</h2>
+<p>This year’s crawl confirms that self-hosting is the most widespread way of delivering web fonts. About seven in ten pages self-host at least one font (71.4% desktop, 70.2% mobile), steady since 2025 after climbing from 67% in 2022. Broken down by Google Fonts, self-hosting, or the two together, the pattern is simple:</p>
+<p class="table-title"><strong>Table 1</strong> Web fonts by hosting type, 2026</p>
+<p class="table-note">Share of desktop and mobile root pages by hosting pattern. Patterns outside these three (Adobe hybrids, Font Awesome CDN mixes, Japanese hosts) form a long tail, with none above about 1%.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Pattern</strong></th>
+<th style="text-align: right;"><strong>Desktop</strong></th>
+<th style="text-align: right;"><strong>Mobile</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Fonts + self-hosted</td>
+<td style="text-align: right;">35.2%</td>
+<td style="text-align: right;">34.0%</td>
+</tr>
+<tr>
+<td>Self-hosted only</td>
+<td style="text-align: right;">32.2%</td>
+<td style="text-align: right;">32.9%</td>
+</tr>
+<tr>
+<td>Google Fonts only</td>
+<td style="text-align: right;">14.3%</td>
+<td style="text-align: right;">14.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Three combinations cover four-fifths of pages. (Google’s two rows sum to 49.5%; its 53.7% reach, below, includes pages that mix it with a third host.) Exclusive self-hosting has risen ten points on desktop since 2022 (22.0% → 32.2%), but it barely moved this year (+0.7 points), and the Google-plus-self-hosted hybrid remains the single most common recipe on desktop. Mobile shares moved by 2–3.5 points this year, but for the reasons we give under Google Fonts below, we don’t read the mobile movement. The 2022 Almanac tentatively tied a migration off the font CDNs to browser cache partitioning and GDPR.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> Four years later, desktop sites have indeed moved, albeit gradually.</p>
+<figure class="figure" id="figure-2">
+<a class="figure-link" href="./assets/figures/fig-02-hosting-combinations.png" title="Open full-size chart"><img src="./assets/figures/fig-02-hosting-combinations.png" alt="Grouped bar chart of desktop font hosting combinations from 2022 to 2026. Pages using both Google and self-hosted fonts fall from 40.7% to 35.2%, self-hosted only rises from 22.0% to 32.2%, and Google only stays near 14% (13.9% to 14.3%). Google alone or with self-hosting reaches 49.5% of desktop pages in 2026." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 2</span> <strong class="figure-title">Font hosting combinations, 2022–2026.</strong> Dataset counts the share of desktop pages using self-hosted fonts (red), Google Fonts (blue), or a combination of the two (purple). Google Fonts, alone or combined with self-hosting, reaches 49.5% of desktop pages in this year’s crawl (53.7% counting pages that also use a third host).</figcaption>
+</figure>
+
+<p>Much of that self-hosting is Google’s catalog under another address. More than a third of self-hosted font requests that carry a family name are for Google Fonts families (at least 35.7%, or 44% if we exclude Font Awesome’s icon font files; about a tenth of self-hosted requests carry no family name and are left out of both). Increasingly, a tool did the copying: at least one page in eight (12.5% on desktop, up from 3.1% in 2022) serves fonts from a path that a build tool or plugin left behind. The largest single trace is Elementor’s local Google Fonts folder (5.2% of font-using pages), and it appeared all at once. Elementor, a WordPress page builder, switched local loading of Google Fonts on by default for all sites in March 2025 (version 3.28), four months before that year’s crawl, and off again by default in September 2025.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> Whether the share falls from here is a question for 2027. The steadiest grower is Next.js, whose font system downloads Google’s files at build time and whose share of font-using pages has risen every year, twentyfold since 2022 (0.13% → 2.84%). WordPress’s Font Library, Astro and Nuxt do the same, and bundlers that rename files with content hashes hide most of the rest, so these are floors. Copying does not end the relationship with Google: the site’s build machine now fetches from Google’s API instead of the visitor, and builds fail when Google’s files move.</p>
+<p>Why move at all? Practitioners give two reasons. Since browsers began partitioning their caches by site (Chrome did so in 2020),<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> a font fetched from Google for one site is no longer reused by the next, removing the old argument for a shared CDN. A proposal before the CSS Working Group in June 2026 would let a stylesheet mark a font for a cross-origin store keyed by its integrity hash, which could bring some of that sharing back, but that proposal remains open at the time of this writing.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> The  other trend is regional: On German and Austrian domains, Google’s presence on font-using pages halved between the July 2022 and July 2023 crawls (.de from 44.6% to 21.7% on desktop, .at from 54.0% to 27.0%). No other large TLD moved more than nine points during the same period, and the drop has held in those two countries ever since. Although this regional shift toward self-hosting is commonly ascribed to privacy concerns, the limited data gathered by web font services like Google has been upheld even under strict GDPR standards.</p>
+<p>Defaults for some web platforms have also trended away from web font services in recent years: WordPress’s theme reviewers asked for locally hosted fonts in mid-2022,<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> Next.js 13 shipped its build-time download that October,<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> and WordPress’s Font Library has copied Google’s files to the site’s own server since 2024.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> Few sites switched CDNs instead. Bunny Fonts, a privacy-motivated drop-in for Google’s API,<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> serves fonts to about one page in two hundred (0.5%), and no more often on German domains than on .com. (A top-level domain is not a country.)</p>
+<h3 id="regional-self-hosting">Regional Self-Hosting: Iran, Russia, China, and Japan</h3>
+<p>Elsewhere the same move has other causes, and Google’s share rises in some markets and falls in others. (The shares in this subsection use font-using pages as the denominator, so they run higher than the all-page shares above.)</p>
+<ul>
+<li><strong>Iran:</strong> about four in five font-using pages on .ir self-host only (82.2% on desktop). Developers there describe requests to Google’s font hosts that hang under filtering and sanctions rather than fail outright, and they serve open Persian fonts such as Vazirmatn from their own servers.<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup></li>
+<li><strong>Russia:</strong> Google’s desktop share of font-using pages on .ru fell 12 points between 2022 and 2026 (60.4% → 48.3%), as sites read the personal-data law cautiously and some network operators blocked Google’s hosts.</li>
+<li><strong>China:</strong> from the mainland, Google Fonts is unreliable rather than simply blocked. Sites reach it through Google-operated .cn endpoints and community mirrors.<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> Our classifier recognizes only Google’s .com font hosts, so it counts those pages as self-hosted; they amount to a few hundred pages in this crawl, whose site list likely underrepresents the mainland web.</li>
+<li><strong>Japan</strong> runs the other way: it is the one large domain where Google’s desktop share rose (68.1% → 72.1%), which fits a script in which Google’s slicing is the service itself.<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup></li>
+</ul>
+<p>Licensing pulls toward Google in several markets too. Where commercial web licenses are costly, litigated (font lawsuits in Russian courts grew two and a half times in five years)<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> or impossible to buy under sanctions, the free OFL catalog is the legally safe channel. Mostly, the sites that leave Google’s servers keep open fonts, and often Google’s own catalog.</p>
+<h3 id="google-fonts-page-share">Google Fonts Page Share</h3>
+<p>Counting any page that fetches a font from Google’s infrastructure, we find Google Fonts on 53.7% of desktop and 51.9% of mobile pages. The desktop figure is essentially flat against 2025 (53.6% → 53.7%) and down six points from 59.8% in 2022, lost in two steps: at the 2023 enlargement of the crawl, and again in 2025.</p>
+<p>The mobile figures need more careful treatment. Our own multi-year series had mobile Google at 46–47.5% for three consecutive crawls (2023–2025). The 2026 crawl reads 51.9%, which happens to match the mobile reading in the smaller 2022 crawl (51.5%), while desktop didn’t move at all. The three lower readings began with the 2023 enlargement of the crawl, so the series has two steps rather than one, and it isn’t obvious which level is the odd one. The query definition is unchanged. We could not identify a mechanism. Crawl composition, service-detection edge cases, and real product shifts are all candidates, so we decline to narrate a mobile trend in either direction. What the data does support is the level: Google’s fonts touch more than half of desktop pages in every crawl since 2022, and more than half of mobile pages in this year’s reading.</p>
+<p>One distinction matters more than the mobile step: a share of pages that call Google’s servers is not a share of pages that use Google’s catalog. The second is at least as high, and probably higher, because so much self-hosting is Google’s families copied by a tool, and the crawl can only bound it from below.</p>
+<p>The other services are much smaller. Adobe Fonts sits at 4.0% of desktop and 3.2% of mobile pages, and the Font Awesome CDN at 3.0% and 2.6%. That last figure understates Font Awesome’s reach considerably: 85% of requests for its files don’t go to Font Awesome’s own CDN at all. Every other commercial host is noise at web scale, though commercial type is not quite noise: several foundries, Grilli Type and Commercial Type among them, license their web fonts for self-hosting only,<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> so their faces land in the self-hosted bucket. Identifiable commercial families make up at least 2% of self-hosted requests that carry a family name, and Grilli’s GT Standard alone ranks 13th among self-hosted families on desktop.</p>
+<h3 id="font-requests-by-host">Font Requests by Host</h3>
+<p>Counted by font requests instead of pages, self-hosting and Google nearly split the pipe: roughly 49% of desktop font requests are self-hosted and 45% come from Google, with Adobe around 4%. The divergence from page share comes from how many files each page pulls. On desktop, pages using Google fetch 4.6 font files from it on average, versus 3.8 from self-hosted origins, partly because Google splits large families into subsets.</p>
+<p>Google’s files are almost perfectly uniform: about 98% of Google font requests are WOFF2 (desktop). Self-hosted traffic is less uniform. Format share of self-hosted requests:</p>
+<ul>
+<li>WOFF2: roughly 70%</li>
+<li>WOFF: around 12%</li>
+<li>mislabeled <code>application/octet-stream</code>: around 9%</li>
+<li>raw TTF: around 5%</li>
+</ul>
+<p>This trend has held for three years: with self-hosting, format errors are the site’s own problem to fix.</p>
+<p>Which families are behind that traffic? Within each host’s family-tagged traffic, the leaders say a good deal about what each channel is for. (These are desktop figures; shares reflect host requests carrying a family name, and about a tenth of self-hosted requests carry none.)</p>
+<p>Self-hosted origins are icon-heavy. Share of self-hosted family-tagged requests:</p>
+<ul>
+<li>Font Awesome: 17.9%</li>
+<li>Poppins: 5.0%</li>
+<li>Roboto: 4.9%</li>
+<li>Open Sans: 3.5%</li>
+<li>Montserrat: 3.3%</li>
+<li>Inter: 2.8%</li>
+</ul>
+<p>In practice, self-hosting on the public web largely means serving your own copy of the icon kit and a few Google sans faces.</p>
+<p>Google’s traffic looks global by requests, and the look is mostly slicing. Noto Sans JP is 17.5% of Google’s family-tagged requests in the crawl, and CJK families about a third, yet Noto Sans JP reaches only 1.4% of pages (Roboto, by the same request-based measure: 20.7%). Each page that uses it fetches a couple of dozen subset files. After Noto Sans JP come Roboto (13.6%), Poppins (8.5%), Open Sans, Montserrat, Lato, and Noto Serif JP.</p>
+<p>Adobe’s traffic is top-heavy: Proxima Nova alone is 18.3% of Adobe’s tagged requests, then Futura PT (7.7%) and a scatter of licensed classics.</p>
+<h2 id="formats-sizes-subsetting">Font File Formats, Sizes, and Subsetting</h2>
+<h3 id="format-mix">Format Mix: WOFF2 Share of Distinct Font URLs</h3>
+<p>Which font formats are found most often on the web? On the distinct-URL series (the one behind the 2025 chapter’s 65% WOFF2 figure, which that chapter loosely called requests<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup>):</p>
+<p class="table-title"><strong>Table 2</strong> Font file formats, 2024–2026</p>
+<p class="table-note">Counted by distinct font URLs on desktop sites. Other formats not shown in this table include HTML (2.1%), OTF (1.6%), and plain text and sfnt (0.5% each).</p>
+<table>
+<thead>
+<tr>
+<th><strong>Format</strong></th>
+<th style="text-align: right;"><strong>2024</strong></th>
+<th style="text-align: right;"><strong>2025</strong></th>
+<th style="text-align: right;"><strong>2026</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WOFF2</td>
+<td style="text-align: right;">59.5%</td>
+<td style="text-align: right;">65.0%</td>
+<td style="text-align: right;">68.5%</td>
+</tr>
+<tr>
+<td>WOFF</td>
+<td style="text-align: right;">19.8%</td>
+<td style="text-align: right;">16.0%</td>
+<td style="text-align: right;">13.7%</td>
+</tr>
+<tr>
+<td>TTF</td>
+<td style="text-align: right;">6.9%</td>
+<td style="text-align: right;">6.7%</td>
+<td style="text-align: right;">6.6%</td>
+</tr>
+<tr>
+<td>octet-stream</td>
+<td style="text-align: right;">7.5%</td>
+<td style="text-align: right;">6.6%</td>
+<td style="text-align: right;">5.9%</td>
+</tr>
+</tbody>
+</table>
+<p>Mobile tracks desktop almost exactly. WOFF2 gained another three and a half points of distinct-URL share, after five and a half the year before; WOFF keeps giving ground; TTF is stubbornly flat; and files with a misconfigured MIME type are down only slightly and remain almost entirely a problem outside the font services.</p>
+<p>By request volume, WOFF2’s arc is longer and higher: 73.9% in 2019, 75.8% in 2020, 78.4% in 2022, 81.0% in 2024, 82.4% in 2025 and 83.7% in 2026 on desktop. These are six readings from crawls of different sizes, not a yearly series, and they run higher because high-traffic hosts amplify the modern format. (The 2024 chapter described its 81% as a share of websites, but its chart counted requests, which is why it sits on this series.)<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup></p>
+<figure class="figure" id="figure-3">
+<a class="figure-link" href="./assets/figures/fig-03-woff2-requests.png" title="Open full-size chart"><img src="./assets/figures/fig-03-woff2-requests.png" alt="Line chart of the WOFF2 share of font requests from 2019 to 2026. Desktop rises from 73.9% to 83.7% and mobile reaches 83.3%. Dashed segments span 2021 and 2023, which have no data." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 3</span> <strong class="figure-title">WOFF2 share of font requests, 2019–2026.</strong> Dataset counts the share of font requests that use WOFF2, on desktop and mobile. Dots mark the years measured, and there are no data for 2021 or 2023. Desktop reaches 83.7% in 2026, up from 73.9% in 2019.</figcaption>
+</figure>
+
+<figure class="figure" id="figure-4">
+<a class="figure-link" href="./assets/figures/fig-04-formats-by-url.png" title="Open full-size chart"><img src="./assets/figures/fig-04-formats-by-url.png" alt="Grouped bar chart of font formats by distinct desktop URL in 2024, 2025 and 2026. WOFF2 rises from 59.5% to 65.0% to 68.5%. WOFF falls from 19.8% to 13.7%, TTF stays near 6.6% to 6.9%, and unidentified octet-stream files fall to 5.9%." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 4</span> <strong class="figure-title">Font formats by distinct URL, 2024–2026.</strong> Dataset counts the share of distinct desktop font URLs in each format. WOFF2 reaches 68.5% in 2026, up from 59.5% in 2024, while WOFF falls from 19.8% to 13.7%.</figcaption>
+</figure>
+
+<p>Inside the files, outline technology is more settled still: TrueType glyf outlines in 92–93% of parsed fonts, PostScript CFF at 7–8%, with CFF2 and SVG-table glyphs at rounding-error levels.</p>
+<h3 id="file-size">File Size Distribution</h3>
+<p class="table-title"><strong>Table 3</strong> Font file size percentiles, 2026</p>
+<p class="table-note">Size per distinct font file at the 50th, 75th, 90th, and 99th percentiles, for desktop and mobile pages.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Percentile</strong></th>
+<th style="text-align: right;"><strong>Desktop</strong></th>
+<th style="text-align: right;"><strong>Mobile</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p50</td>
+<td style="text-align: right;"><strong>35.3 kB</strong></td>
+<td style="text-align: right;"><strong>36.2 kB</strong></td>
+</tr>
+<tr>
+<td>p75</td>
+<td style="text-align: right;">77.2 kB</td>
+<td style="text-align: right;">77.2 kB</td>
+</tr>
+<tr>
+<td>p90</td>
+<td style="text-align: right;">125.3 kB</td>
+<td style="text-align: right;">119.6 kB</td>
+</tr>
+<tr>
+<td>p99</td>
+<td style="text-align: right;"><strong>874.7 kB</strong></td>
+<td style="text-align: right;"><strong>696.1 kB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The median file size has drifted down, from about 40 kB in 2024 to 35 kB now, and three-quarters of files stay under ~77 kB. The 99th percentile is about 0.87 MB on desktop. By format, WOFF2’s median file is ~31.5 kB and raw TTF’s is ~59.5 kB; by host, Google’s median WOFF2 (~17.5 kB) is about half the size of self-hosted WOFF2 (~32.2 kB), which is consistent with aggressive subsetting.</p>
+<p>Typical fonts are fine, then; the trouble is in the tail, and the tail has a specific shape. It is dominated by self-hosted non-WOFF2 files and by Adobe-served OpenType files: Adobe serves about 71,000 of them, with a median size of 1.6 MB, and they alone make up more than a quarter of the heaviest 1% of files. These are most likely Adobe Fonts’ dynamic serving of Japanese, Chinese and Korean fonts, a technique that predates IFT and delivers raw OpenType rather than WOFF2.</p>
+<figure class="figure" id="figure-5">
+<a class="figure-link" href="./assets/figures/fig-05-file-size-percentiles.png" title="Open full-size chart"><img src="./assets/figures/fig-05-file-size-percentiles.png" alt="Dot plot of font file size percentiles in 2026 on a log scale. The desktop median is 35.3 kB and the 99th percentile is 874.7 kB. The mobile median is 36.2 kB and the 99th percentile is 696.1 kB." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 5</span> <strong class="figure-title">Font file size by percentile, 2026.</strong> Dataset marks the 10th, 25th, 50th, 75th, 90th and 99th percentiles of distinct font files, on a log scale. The desktop median is 35.3 kB, and the 99th percentile is 874.7 kB.</figcaption>
+</figure>
+
+<h3 id="subsetting">Subsetting Prevalence and Google-Generated CSS</h3>
+<p><code>unicode-range</code> is the CSS descriptor that tells the browser which characters each pre-split font file covers, so that it fetches only what a page needs.<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup> It appears in the CSS of 63.5% of desktop pages (63.4% mobile), up from 53–56% of pages in 2019, the last time this series measured it.<sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup> At face value, range-based subsetting has become standard practice, but attribution by host shows that much of it is inherited rather than chosen.</p>
+<p>37.2% of all desktop pages get their <code>unicode-range</code> rules solely from Google Fonts’ generated CSS (36.5% on mobile). That is subsetting inherited by pasting a <code>&lt;link&gt;</code> tag, not subsetting anyone wrote. Any <code>unicode-range</code> in non-Google CSS covers 26.3% of pages; first-party stylesheets alone, at least 11.6%. In other words, roughly three of every five pages with <code>unicode-range</code> in their CSS owe it to Google’s automation.</p>
+<p>Inheritance cuts both ways, because a page that inherits Google’s slicing also inherits Google’s choice of slices. In 2022, Google’s single Arabic subset lacked the extended Arabic blocks that languages such as Hausa and Fulah need when written in Arabic script, and its maintainers had no plan to add one.<sup id="fnref:22"><a class="footnote-ref" href="#fn:22">22</a></sup> In 2026 the CSS API still strips the OpenType case feature that Google’s own Georgian fonts need for Mtavruli, the script’s capitals.<sup id="fnref:23"><a class="footnote-ref" href="#fn:23">23</a></sup></p>
+<p>That matters for the concentration findings at the end of this report: the technique that makes giant fonts practical does exist, is proven, and on the Latin-script web is mostly deployed by one provider. Chinese, Japanese and Korean developers are the exception: CJK font subsetting is also a craft, with its own tools (font-spider since 2014, cn-font-split)<sup id="fnref:24"><a class="footnote-ref" href="#fn:24">24</a></sup> and published measurements, and the pages that use those tools count as self-hosted.</p>
+<h2 id="loading-rendering">Font Loading and Text Rendering</h2>
+<h3 id="resource-hints">Resource Hint Adoption</h3>
+<p>Because web fonts can block or delay text rendering, many sites use resource hints to start font fetches earlier. Hints count here only when they point at a font host or a font file.</p>
+<p class="table-title"><strong>Table 4</strong> Font-related resource hints, desktop pages, 2022–2026</p>
+<p class="table-note">Share of desktop pages using each hint. Hints count only when they point at a font host or a font file; the 2022 column re-runs that crawl with the narrower definition used since 2024.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Font-related hint (desktop)</strong></th>
+<th style="text-align: right;"><strong>2022</strong></th>
+<th style="text-align: right;"><strong>2025</strong></th>
+<th style="text-align: right;"><strong>2026</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preconnect</code></td>
+<td style="text-align: right;">11.2%</td>
+<td style="text-align: right;">18.2%</td>
+<td style="text-align: right;"><strong>20.3%</strong></td>
+</tr>
+<tr>
+<td><code>preload</code></td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">12.0%</td>
+<td style="text-align: right;"><strong>14.7%</strong></td>
+</tr>
+<tr>
+<td><code>dns-prefetch</code></td>
+<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;"><strong>13.6%</strong></td>
+</tr>
+<tr>
+<td><code>prefetch</code></td>
+<td style="text-align: right;">0.06%</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;"><strong>0.7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The ranking has inverted since 2022: <code>preconnect</code> has nearly doubled and now leads; <code>preload</code> has overtaken <code>dns-prefetch</code>; and the DNS-only hint continues to fade. (<code>Preload</code> has risen every year since 2023, including the two years the table omits.) Our extraction doesn’t say whether the <code>preconnect</code> gain is authors’ craft or boilerplate inherited with a font service’s embed code.</p>
+<figure class="figure" id="figure-6">
+<a class="figure-link" href="./assets/figures/fig-06-resource-hints.png" title="Open full-size chart"><img src="./assets/figures/fig-06-resource-hints.png" alt="Grouped bar chart of font resource hints on desktop pages from 2022 to 2026. Preconnect rises from 11.2% to 20.3%, preload from 9.8% to 14.7%, and dns-prefetch falls from 17.8% to 13.6%." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 6</span> <strong class="figure-title">Font resource hints, 2022–2026.</strong> Dataset counts the share of desktop pages with each hint pointing at a font host or font file. Preconnect reaches 20.3% in 2026, up from 11.2% in 2022, and now leads every other hint.</figcaption>
+</figure>
+
+<h3 id="font-display">Font-Display Value Distribution</h3>
+<p class="table-title"><strong>Table 5</strong> font-display values, desktop pages, 2022–2026</p>
+<p class="table-note">Share of desktop pages declaring each font-display value. The 2025 column is recomputed and differs by a tenth of a point from the swap figure (49.6%) published in the 2025 chapter. A page can declare more than one value, so the rows overlap and do not sum to 100%. “None declared” counts pages with @font-face rules but no font-display; the 2026 figure is a range because some large stylesheets could not be read (Appendix B), and 2022 and 2025 were not measured.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Value (desktop pages)</strong></th>
+<th style="text-align: right;"><strong>2022</strong></th>
+<th style="text-align: right;"><strong>2025</strong></th>
+<th style="text-align: right;"><strong>2026</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>swap</code></td>
+<td style="text-align: right;">31.8%</td>
+<td style="text-align: right;">49.5%</td>
+<td style="text-align: right;"><strong>55.7%</strong></td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td style="text-align: right;">16.2%</td>
+<td style="text-align: right;">24.7%</td>
+<td style="text-align: right;"><strong>24.5%</strong></td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;"><strong>8.4%</strong></td>
+</tr>
+<tr>
+<td><code>fallback</code></td>
+<td style="text-align: right;">2.2%</td>
+<td style="text-align: right;">5.0%</td>
+<td style="text-align: right;"><strong>3.9%</strong></td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td style="text-align: right;">0.3%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;"><strong>0.4%</strong></td>
+</tr>
+<tr>
+<td>none declared</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;"><strong>13–20%</strong><sup id="fnref:25"><a class="footnote-ref" href="#fn:25">25</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p><code>swap</code> (show fallback text first, then swap in the web font when it loads) is more entrenched than ever, up six points to 55.7% of desktop pages (56.0% mobile). <code>block</code> held at about a quarter of pages (24.5% desktop, 24.7% mobile), which fits the last two chapters’ finding that block is mostly an icon-font default rather than a choice for body text. <code>auto</code> and <code>fallback</code> read lower than in 2025; for a CSS-derived figure we report that as a level, not a decline (see Appendix B). Our advice has not changed: <code>swap</code> for text, <code>block</code> for icons<sup id="fnref:26"><a class="footnote-ref" href="#fn:26">26</a></sup>, and set it explicitly rather than leave the default. But <code>swap</code> has a cost that practitioners name: the visible shift when the web font arrives. Metric overrides (below) are the remedy. For sites that would rather not swap at all, <code>optional</code>, which keeps the fallback when the font is late, is the no-shift choice.<sup id="fnref:27"><a class="footnote-ref" href="#fn:27">27</a></sup></p>
+<figure class="figure" id="figure-7">
+<a class="figure-link" href="./assets/figures/fig-07-font-display.png" title="Open full-size chart"><img src="./assets/figures/fig-07-font-display.png" alt="Grouped bar chart of font-display values on desktop pages in 2022, 2025 and 2026. Swap rises from 31.8% to 49.5% to 55.7%. Block rises from 16.2% to about 24.5%, auto stays near 8% to 9%, and fallback and optional reach 3.9% and 0.4% in 2026." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 7</span> <strong class="figure-title">font-display values, 2022, 2025 and 2026.</strong> Dataset counts the share of desktop pages declaring each value, and a page may declare more than one. Swap reaches 55.7% in 2026, up from 49.5% in 2025.</figcaption>
+</figure>
+
+<h3 id="metric-overrides">Metric Overrides for Layout-Shift Reduction</h3>
+<p>First measured in this series in 2022 at a fraction of a percent<sup id="fnref:28"><a class="footnote-ref" href="#fn:28">28</a></sup>, the <code>@font-face</code> descriptors that resize and re-space a fallback font to match the web font’s metrics (<code>size-adjust</code>, <code>ascent-override</code>, <code>descent-override</code>, <code>line-gap-override</code>)<sup id="fnref:29"><a class="footnote-ref" href="#fn:29">29</a></sup> now each appear on about 3% of pages. That is between fifteen and sixty times the 2022 reading, depending on the descriptor and client, a multiple that says as much about how small the 2022 base was as about the growth since. It is a sound technique for limiting layout shift, and it mostly arrives by default through frameworks such as Next.js; many of the authors using it may not know they are.<sup id="fnref:30"><a class="footnote-ref" href="#fn:30">30</a></sup></p>
+<h3 id="local-sources">Local Font Sources</h3>
+<p><code>local()</code> <strong>sources.</strong> About 11% of desktop and 13% of mobile pages include <code>local()</code> in an <code>@font-face src</code> list, down from 56–59% in 2019, mostly because Google Fonts stopped emitting it in late 2020<sup id="fnref:31"><a class="footnote-ref" href="#fn:31">31</a></sup>. Performance writers have warned against <code>local()</code> for loading web fonts since at least 2015.<sup id="fnref:32"><a class="footnote-ref" href="#fn:32">32</a></sup> When names match, the browser silently uses whatever version the user has installed. Newer layout-shift guidance, though, deliberately uses it to build metric-matched fallbacks.<sup id="fnref:33"><a class="footnote-ref" href="#fn:33">33</a></sup> Some of what remains is likely those fallback faces.</p>
+<h3 id="hyphenation">Hyphenation and Line-Breaking Properties</h3>
+<p><code>hyphens: auto</code> holds at about 10.5% of desktop pages, about where it was in 2025, with <code>none</code> and <code>manual</code> around 3–4% each. The newer line-breaking property is moving faster: <code>text-wrap: balance</code> more than doubled to 6.9% of pages, and <code>pretty</code> rose to 2.8% (from 1.7%).</p>
+<h2 id="families-licenses-scripts">Families, Licenses, and Scripts</h2>
+<h3 id="declared-families">Most Declared Font Families</h3>
+<p>Which font families are designers actually declaring? The web font families most often declared in <code>@font-face</code> rules on desktop pages make a short and familiar list:</p>
+<p class="table-title"><strong>Table 6</strong> Most declared font families</p>
+<p class="table-note">Approximate share of desktop pages declaring each family in @font-face rules (a lower bound).</p>
+<table>
+<thead>
+<tr>
+<th><strong>Family</strong></th>
+<th style="text-align: right;"><strong>Share of pages (desktop)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font Awesome</td>
+<td style="text-align: right;">35.3%</td>
+</tr>
+<tr>
+<td>Roboto</td>
+<td style="text-align: right;">21.6%</td>
+</tr>
+<tr>
+<td>Open Sans</td>
+<td style="text-align: right;">15.5%</td>
+</tr>
+<tr>
+<td>Montserrat</td>
+<td style="text-align: right;">11.8%</td>
+</tr>
+<tr>
+<td>swiper-icons</td>
+<td style="text-align: right;">10.9%</td>
+</tr>
+<tr>
+<td>Poppins</td>
+<td style="text-align: right;">10.5%</td>
+</tr>
+<tr>
+<td>Inter</td>
+<td style="text-align: right;">8.7%</td>
+</tr>
+<tr>
+<td>Lato</td>
+<td style="text-align: right;">8.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Icon kits and a handful of UI sans faces still lead the web’s font declarations, with <strong>Inter</strong> moving up: about 1% of pages in 2022, nearly 9% today. Generic families remain the most widely declared overall. Share of pages declaring each:</p>
+<ul>
+<li><code>sans-serif</code>: ~86%</li>
+<li><code>monospace</code>: ~60%</li>
+<li><code>serif</code>: ~40%</li>
+<li><code>system-ui</code>: ~14.5%</li>
+</ul>
+<h3 id="licenses">Font Licenses and Vendors</h3>
+<p>The SIL Open Font License stands out: roughly 70% of all pages load at least one OFL-licensed font (69.9% desktop, 70.6% mobile), up from ~64% in 2025, and since only fonts with readable license metadata are counted, that is a floor. Vendor metadata points the same way: fonts carrying Google’s vendor ID reach ~37% of pages, and Font Awesome’s up to ~27%, while the next named vendor reaches 13.7%. Most pages (78%) load at least one font whose designer field is blank. In other words, the commons is concentrated: a small number of very large donors dominate it.</p>
+<p>Part of the commons’ pull is price, and part is friction. A commercial web license meters something (pageviews, domains, monthly visitors or bandwidth, depending on the foundry); the OFL meters nothing.<sup id="fnref:34"><a class="footnote-ref" href="#fn:34">34</a></sup> When clients choose free fonts, designers and foundries name the friction as well as the price; one Indian foundry reports that seven in ten corporate inquiries fail on budget.<sup id="fnref:35"><a class="footnote-ref" href="#fn:35">35</a></sup></p>
+<h3 id="writing-systems">Writing System Coverage</h3>
+<p>How well do web fonts cover the world’s writing systems? For this question, the denominator matters more than anywhere else in this report, and so does the crawl’s possible tilt toward widely visited Latin-script sites. The table counts distinct font URLs, classified by the characters each file contains; a script counts when a file covers more than 5% of it, and a file can count under several scripts, so the shares overlap rather than summing to a whole. These are files, not pages, and certainly not people:</p>
+<p class="table-title"><strong>Table 7</strong> Writing-system coverage of font files, desktop, 2026</p>
+<p class="table-note">Share of distinct font URLs covering each script. A script counts when a file covers more than 5% of it, and a file can count under several scripts, so the shares counted in this figure will often overlap. Every row reflects the crawl’s mix of sites, about three quarters of them on Latin-script pages (Appendix B), so the smaller rows show how often a script’s fonts appear in this crawl, not how well the web serves readers of that script.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Script</strong></th>
+<th style="text-align: right;"><strong>Desktop share of font files</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin</td>
+<td style="text-align: right;">57%</td>
+</tr>
+<tr>
+<td>Private Use Area (mostly icons)</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>Cyrillic</td>
+<td style="text-align: right;">13%</td>
+</tr>
+<tr>
+<td>Greek</td>
+<td style="text-align: right;">8%</td>
+</tr>
+<tr>
+<td>Emoji-range symbols</td>
+<td style="text-align: right;">2.5%</td>
+</tr>
+<tr>
+<td>Katakana / Hiragana</td>
+<td style="text-align: right;">~1.5% each</td>
+</tr>
+<tr>
+<td>Hebrew / Devanagari</td>
+<td style="text-align: right;">~1%</td>
+</tr>
+<tr>
+<td>Hangul (substantial sets)* / Arabic</td>
+<td style="text-align: right;">&lt;1%</td>
+</tr>
+<tr>
+<td>Han (substantial sets)</td>
+<td style="text-align: right;">~0.5%</td>
+</tr>
+</tbody>
+</table>
+<p>* Hangul numbers are depressed by the 5% rule: only 9% of Noto Sans KR requests (a per-request check; the table is per file) classify as Hangul.</p>
+<p><strong>Han script, a writing system used by more than a billion people, appears as a substantial set in only half a percent of the font files</strong> in the crawl. That isn’t a realistic measure of the Chinese or Japanese web, and it doesn’t mean Han is rare in fonts. It means Han requires a technical caveat: files in Han script rarely arrive whole, and this dramatically skews the way it is measured alongside fonts for other scripts. A file clears the 5% bar for Han only if it carries more than 4,920 ideographs.<sup id="fnref:36"><a class="footnote-ref" href="#fn:36">36</a></sup> Google’s slices of Noto Sans JP carry about 200 characters in total, most with fewer than 50 ideographs.<sup id="fnref:37"><a class="footnote-ref" href="#fn:37">37</a></sup> so fewer than 1% of Noto Sans JP requests (again by request, not by file) register as Han at all, which is also why Katakana outranks Han in this table.</p>
+<p>Han reaches the web as slices, about 27 subset files per page that uses Noto Sans JP, and that gap between how the script is stored and how it is served is the clearest evidence in this report of the scale problem. We return to that problem in the closing section on concentration and zero adoption.</p>
+<figure class="figure" id="figure-8">
+<a class="figure-link" href="./assets/figures/fig-08-script-coverage.png" title="Open full-size chart"><img src="./assets/figures/fig-08-script-coverage.png" alt="Horizontal bar chart of script coverage among distinct desktop font files in 2026: Latin 57.2%, Private Use Area 49.6%, Cyrillic 13.0%, Greek 8.0%, emoji-range symbols 2.5%, Katakana and Hiragana 1.5% each, Hebrew 1.2%, Devanagari 1.0%, Hangul 0.9%, Arabic 0.7%, and Han sets of 4,920 characters and up 0.5%." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 8</span> <strong class="figure-title">Script coverage of font files, 2026.</strong> Dataset counts the share of distinct desktop font files that cover a substantial part of each script, meaning more than 5% of its characters. Latin leads at 57.2%, and Han reaches 0.5%.</figcaption>
+</figure>
+
+<p>Web font users also leave evidence in issue trackers. In the public tracker of Google’s catalog, issues about non-Latin scripts rose from 8.6% of those opened in 2015–2020 to 18.1% of those opened since, and they wait longer. The median closed issue about a South or Southeast Asian script took 44 days, against 22 days for all other issues, and two in five of those South and Southeast Asian issues are still open.<sup id="fnref:38"><a class="footnote-ref" href="#fn:38">38</a></sup> In Mozilla’s bug tracker, open bugs about Arabic, Hebrew and other right-to-left text have a median age of 14 years, against 8.5 for the rest. For these scripts, the W3C’s language-enablement gap analyses are a better gauge of readiness than any crawl: the crawl measures bytes, while the gap analyses measure whether the text renders correctly.<sup id="fnref:39"><a class="footnote-ref" href="#fn:39">39</a></sup> And for the smallest ecosystems (N’Ko, Adlam, Tifinagh), the measure is how many usable fonts exist at all (often a handful, made by SIL, Microsoft or Google’s Noto project) rather than how they are served.</p>
+<h2 id="opentype">OpenType Features</h2>
+<h3 id="layout-features">OpenType Layout Tables and Feature Usage</h3>
+<p>About 68% of parsed fonts carry GSUB/GPOS layout tables (67.8% desktop / 67.4% mobile). This is the OpenType machinery behind kerning, ligatures, and the rest, up from roughly 61–62% in 2025. Feature tags are common. Share of the parsed sample carrying each:</p>
+<ul>
+<li><code>kern</code>: ~50%</li>
+<li><code>liga</code>: ~45%</li>
+<li><code>frac</code> and <code>locl</code>: ~38% each</li>
+<li>figure features: ~22%</li>
+<li>mark positioning: ~22%</li>
+</ul>
+<p>Are developers using these OpenType features in CSS? Some do, but most rely on the defaults. Only about 13.7% of desktop pages (13.1% mobile) use any <code>font-feature-settings</code> (up from 11.9% in 2025) and ~9% use <code>font-variant properties</code> (up from ~5.5%). The features toggled by hand are typically the classics (kern, liga, tnum) and the high-level <code>font-variant-numeric: tabular-nums</code> now appears on at least 4.7% of pages, comfortably ahead of low-level <code>tnum</code>. That is the preferable pattern, since the high-level property leaves the choice of feature tags to the browser.</p>
+<p>The gap between capability and use is narrower than it looks, though. Kerning and standard ligatures are on by default, so every file that carries a kern table kerns without being asked. The discretionary layer (the figure features and their kin) waits on authors, and authors wait on tooling and defaults; only about one page in seven sets <code>font-feature-settings</code> by hand. In scripts that depend on shaping, moreover, the defaults are where the typography lives. Arabic-script and Indic text is joined and shaped by the font and the rendering engine, and the CSS features that matter there are functional rather than decorative: Persian developers, for instance, can switch on a stylistic set to get Persian digits.<sup id="fnref:40"><a class="footnote-ref" href="#fn:40">40</a></sup></p>
+<h3 id="variable-fonts">Variable Font Adoption</h3>
+<p>How popular are variable fonts? Just over half of all web sites now load variable fonts (whether or not variable features are actively used on those pages):</p>
+<figure class="figure" id="figure-9">
+<a class="figure-link" href="./assets/figures/fig-09-variable-fonts.png" title="Open full-size chart"><img src="./assets/figures/fig-09-variable-fonts.png" alt="Line chart of pages using variable fonts from 2019 to 2026. Desktop and mobile both rise from about 2% in 2019 to 48.7% and 50.2% in 2026, with a jump in 2022 and about nine points of growth in the last year." width="1600" height="900" loading="lazy" decoding="async"></a>
+<figcaption><span class="figure-label">Figure 9</span> <strong class="figure-title">Variable font adoption, 2019–2026.</strong> Dataset counts the share of root pages that load at least one variable font, on desktop and mobile. In 2026 mobile reaches 50.2% and desktop 48.7%.</figcaption>
+</figure>
+
+<p class="table-title"><strong>Table 8</strong> Variable font adoption, 2019–2026</p>
+<p class="table-note">Share of root pages loading at least one variable font, desktop and mobile.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Year</strong></th>
+<th style="text-align: right;"><strong>Desktop</strong></th>
+<th style="text-align: right;"><strong>Mobile</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">1.9%</td>
+</tr>
+<tr>
+<td>2020</td>
+<td style="text-align: right;">10.5%</td>
+<td style="text-align: right;">11.0%</td>
+</tr>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">12.7%</td>
+<td style="text-align: right;">12.8%</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: right;">29.1%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">28.8%</td>
+<td style="text-align: right;">30.0%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">32.8%</td>
+<td style="text-align: right;">34.0%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">39.4%</td>
+<td style="text-align: right;">41.3%</td>
+</tr>
+<tr>
+<td><strong>2026</strong></td>
+<td style="text-align: right;"><strong>48.7%</strong></td>
+<td style="text-align: right;"><strong>50.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That is a nine-point jump, the largest since 2022’s sixteen-point leap, which was measured in the smaller crawl. The series crossed the 2023 enlargement of the crawl almost unmoved (28.4% → 28.8%), which is some reassurance that the line is the web’s and not the crawl’s. But “half the web adopted variable fonts” and “half the web <em>chose</em> variable fonts” are different sentences, and the data supports the first far more readily than the second. (Developer discussion points the same way, for whatever small counts are worth: on Hacker News, comments about variable fonts peaked at 54 in 2020 and numbered 31 in 2025, while adoption nearly quadrupled.)<sup id="fnref:41"><a class="footnote-ref" href="#fn:41">41</a></sup></p>
+<p>Most variable-font traffic comes from one host. On desktop, Google serves 79.4% of variable-font requests from just 1.2% of the distinct variable-font URLs in the crawl (mobile: 79.4% and 1.1%). Self-hosting is the mirror image: 20.5% of variable-font requests, but 98.8% of distinct variable-font URLs. Google serves a short list at enormous volume; the long tail of variable files on other hosts, many of them copies of the same open-source families, amounts to a fifth of the traffic. And the short list is top-heavy: on desktop, Noto Sans JP (23.4%) and Roboto (21.2%) are together 45% of variable-font request volume (on mobile, Roboto leads). Noto Sans JP’s share is mostly slices: about 26 variable files per page that uses it, nearly all of the 27 subset files per page we counted under Scripts, against Roboto’s 1.4. Open Sans, Montserrat, and Inter complete a top five that holds nearly two-thirds of that volume.</p>
+<p>The mechanism, then, is largely supply-side: hosts deliver variable fonts, and authors inherit them. On desktop and mobile alike, 72% of variable-font pages get their variable fonts only from Google. Nearly all of those we can trace asked Google for more than one weight, and that is when Google Fonts serves a variable file (for CJK families too, since 2022).<sup id="fnref:42"><a class="footnote-ref" href="#fn:42">42</a></sup> Most of the half of the web that loads variable fonts inherits the technology the way it inherits <code>unicode-range</code>: by linking to Google. That is genuine adoption (the variable files are fetched and rendered), but it is adoption as infrastructure, not as design practice.</p>
+<p>Inside variable files, weight is ubiquitous. Share of distinct variable-font URLs with each axis:</p>
+<ul>
+<li><code>wght</code>: 85.7%</li>
+<li><code>opsz</code>: 10%</li>
+<li><code>wdth</code>: 8%</li>
+<li>all other axes: 1% or less</li>
+</ul>
+<p>In CSS, among the roughly 1% of pages that set <code>font-variation-settings</code> at all, axis usage ranks as follows:</p>
+<ul>
+<li><code>wght</code>: 52%</li>
+<li><code>FILL</code>: 45%</li>
+<li><code>opsz</code>: 38%</li>
+<li><code>GRAD</code>: 34%</li>
+</ul>
+<p>That middle cluster is Google’s Material Symbols icon font,<sup id="fnref:43"><a class="footnote-ref" href="#fn:43">43</a></sup> not a renaissance of parametric typography. At least 0.22% of pages animate font weight or variation settings. The 2025 verdict still holds. Last year’s Web Almanac reported that variable fonts were “supported by high levels of technical integration, but still in an early phase of creative exploration.” This early-stage reading holds in 2026: integration of variable fonts now reaches half the web, while exploration still touches just about one percent of pages.</p>
+<p><code>font-optical-sizing</code><strong>.</strong> Explicit control of the optical-size axis is rare: <code>auto</code> (a restatement of the default, to no effect) appears on 0.7% of pages, and <code>none</code> (the deliberate opt-out) on fewer than a thousand pages on each client. Browsers do this work invisibly for fonts with an optical-size axis, and essentially nobody overrides them. That silence need not mean contentment: type designers have disputed since 2019 how browsers map the axis (to CSS pixels rather than points), so the near-zero may also mean authors lack a control they trust. The one live signal is among the rare values: a hundred-odd distinct design-system custom properties (<code>--heading-3-font-optical-sizing</code> and kin) that pass the value through as a design token.</p>
+<h3 id="color-fonts">Color Font Adoption</h3>
+<p>Color fonts remain on 0.05–0.06% of pages (about one in two thousand), flat year over year. Noto Color Emoji is ~61% of color-font requests. Among distinct color-font files, the format mix is SVG ~52%, COLRv0 ~31%, COLRv1 ~19% (the shares overlap slightly, since some fonts carry more than one color table). As in earlier years, the SVG share says more about a few popular fonts than about color design: about a third of SVG color files are two Japanese families served by Adobe, Ten Mincho and Ten Mincho Text, which are text fonts first. COLRv1 is up a couple of points from 2025 on desktop (+2.3; mobile +1.1); within a population of a few thousand pages, that is consistent with a migration between formats rather than growth. And the CSS that would make color fonts designable, <code>font-palette</code>, is set on only a few hundred pages, and about 130 define custom palettes, against several thousand color-font pages. Those custom <code>--palette</code> identifiers indicate that <code>@font-palette-values</code> has real users, just very few of them.</p>
+<h2 id="concentration">Concentration Effects and Zero-Adoption Findings</h2>
+<p>This section gathers the trickiest numbers from our analysis:</p>
+<ol>
+<li>Only 0.5% of font files carry a substantial Han set, while Japanese families are more than a quarter of Google Fonts’ family-tagged requests in the crawl.</li>
+<li>p99 font file size: ~0.87 MB on desktop.</li>
+<li>Noto Sans JP: the busiest variable-font family by request count on desktop, and 17.5% of Google Fonts’ family-tagged requests in the crawl, from just 1.4% of pages.</li>
+<li>Subsetting via <code>unicode-range</code> is found on ~63% of pages, but present outside Google’s generated CSS on only ~26%.</li>
+</ol>
+<p>Most of these numbers point at the same architecture: the web’s difficult typographic tasks (massive scripts, aggressive subsetting, variable CJK files) are handled largely by one CDN’s automation. (The megabyte tail is the exception: mostly a self-hosting problem, with Adobe’s CJK files the one centralized contributor.) In 2026 this is how the web handles scale, and it works, at the price of centralization. A site that wants Japanese web type without Google can use Adobe Fonts, whose dynamic CJK serving is popular and predates IFT, turn to one of the smaller Japanese hosts, or self-host a multi-megabyte file (Noto Sans JP is about 4 MB even as WOFF2)<sup id="fnref:44"><a class="footnote-ref" href="#fn:44">44</a></sup> and slice it itself. And outside the CJK developer communities, the subsetting expertise built into Google’s pipeline is rarely practiced by hand. Nor are bytes the whole problem: a subset that leaves out characters a language needs hands them to the platform’s fallback, and for complex scripts that breaks shaping.</p>
+<p><strong>Incremental Font Transfer</strong> is the standards-track answer: let a browser fetch only the glyph, layout and variation data it needs, as static patches that any server or CDN can host.<sup id="fnref:45"><a class="footnote-ref" href="#fn:45">45</a></sup> The W3C working group’s 2020 evaluation report, which preceded the specification, opens by noting that the success of web fonts is “unevenly distributed”, which is this report’s recurring theme in the group’s own words.<sup id="fnref:46"><a class="footnote-ref" href="#fn:46">46</a></sup> The 2025 chapter flagged IFT as one to watch this year.<sup id="fnref:47"><a class="footnote-ref" href="#fn:47">47</a></sup> The July 2026 crawl found no measurable adoption. The spec has been a W3C Candidate Recommendation since 2025, but no browser has shipped support. Chrome announced an intent to prototype in April 2026.<sup id="fnref:48"><a class="footnote-ref" href="#fn:48">48</a></sup> At the time of this writing, its implementation is landing in Chromium, close to appearing behind an experimental flag.<sup id="fnref:49"><a class="footnote-ref" href="#fn:49">49</a></sup> In the crawl:</p>
+<ul>
+<li><code>tech(incremental)</code> in <code>@font-face src</code>: one site (an e-commerce storefront, on both clients), where it is attached to ordinary WOFF2 files, so no incremental fonts are served; the other apparent hits were URLs that merely contain the word.</li>
+<li><code>@supports font-tech(incremental)</code> feature detection: zero pages, with a detector that also walks nested rules.</li>
+<li>IFT polyfills: not detectable in our extraction, which keeps font request records, parsed font metadata and CSS but not script bodies. No IFT font table appears among the table tags we enumerated, which were those carried by more than a thousand fonts. A table carried by fewer fonts would be invisible to this check; the CSS checks have no such threshold.</li>
+</ul>
+<p>A companion baseline from the file side is avar2, the extended axis-mapping table behind some of the more ambitious variable-font designs. Standardized through ISO’s Open Font Format and rendered by Chrome since May 2026 and by the other major browsers,<sup id="fnref:50"><a class="footnote-ref" href="#fn:50">50</a></sup> it is the opposite case: a door unlocked and unused. An avar table of some kind rides on 10.7% of parsed fonts on desktop (11.1% mobile), but the largest in the entire crawl is 200 bytes; shipped avar2 fonts carry tables of tens of kilobytes (Amstelvar’s is 58 kB).<sup id="fnref:51"><a class="footnote-ref" href="#fn:51">51</a></sup> Our metadata records sizes, not versions, so a contrived tiny avar2 can’t be ruled out, but no font in the crawl looks like a real one: effectively zero avar2, effectively zero IFT. If avar2 does arrive, it may well arrive by the same route, through the tools rather than the authors: two of the main font tools (fontTools and HarfBuzz) now treat it as the safer format for partially instancing variable fonts, because it keeps files from growing.<sup id="fnref:52"><a class="footnote-ref" href="#fn:52">52</a></sup></p>
+<p>Little of this is a failure of measurement, and it is not quite a failure of the technology either. Specs precede toolchains; toolchains precede browsers; browsers precede hosts; hosts precede the long tail. The toolchain stage is already under way in public. The W3C’s own encoder produces IFT fonts, though its maintainers still call it a work in progress. A client library in Google’s fontations project and the spec editor’s earlier browser prototype both decode them. And HarfBuzz describes its recent subsetting speedups for large CJK fonts as essential for IFT.<sup id="fnref:53"><a class="footnote-ref" href="#fn:53">53</a></sup> What the crawl is missing comes after the toolchain: browsers that ship support, and hosts that serve IFT fonts, which have little reason to start before browsers can read them. The zero means that in 2026 the decentralized answer to the scale problem has not begun shipping, while the centralized answer goes on serving Japanese in slices. We’ll be watching for three things in 2027: the first production pages serving real IFT fonts, host support, and measurable byte savings on CJK delivery. Google’s own pipeline is the obvious first host, which would make the decentralized answer’s debut one more service of the centralized one.</p>
+<h2 id="recommendations">Recommendations</h2>
+<p>In the tradition of the Web Almanac, the data also yields practical recommendations for designers and developers who want more from the typographic tools they already have.</p>
+<ol>
+<li><strong>Ship WOFF2 with a correct font/* MIME type,</strong><sup id="fnref:54"><a class="footnote-ref" href="#fn:54">54</a></sup> especially when you self-host, where ~30% of self-hosted request volume is still not WOFF2 and mislabeled <code>octet-stream</code> persists.</li>
+<li><strong>font-display: swap for text; block only for icon fonts</strong> that should never flash placeholder boxes.</li>
+<li><strong>Preconnect to the font host; preload critical faces. Both are still minority practices</strong>, still growing.</li>
+<li><strong>Use variable fonts as consolidated multi-weight files, which is in effect what</strong> most variable-font pages already get from Google when they ask for more than one weight. Explore other axes when design calls for them.</li>
+<li><strong>If you self-host, you will need to do the subsetting yourself, where the license allows it.</strong> On three of every five pages that use <code>unicode-range</code>, the rules come from Google’s CSS; a self-hosted family gets none of that automation unless you write it (or your font tooling does), and commercial licenses may forbid subsetting. Build tools that copy Google’s fonts do not all copy its slicing, so check what yours does with CJK subsets.</li>
+<li><strong>Consider metric overrides</strong> (<code>size-adjust</code> and friends) if font-swap layout shift shows up in your Core Web Vitals.<sup id="fnref:55"><a class="footnote-ref" href="#fn:55">55</a></sup> The 3% of pages doing this, mostly via framework defaults, show that it can be automatic. (Stable Safari supports <code>size-adjust</code>; at the time of the crawl it treated the three override descriptors as preview features.)</li>
+<li><strong>Do not build on IFT yet. Watch it instead</strong>, and check whether your CJK strategy depends on one CDN.</li>
+</ol>
+<h2 id="future-work">Future Work</h2>
+<p>This report leaves several questions open. Some wait on data that does not exist yet; others need a different cut of the data we already hold. Each item below states the question and what answering it would take. Several are scoped as follow-on studies in the consulting note that accompanies this report.</p>
+<p><strong>Will Incremental Font Transfer save bytes where it matters?</strong> The zero for IFT is a baseline we gathered so that future readings have a verified starting point. The first job for 2027 is to read adoption after launch: production pages serving real incremental fonts, the hosts that offer them, and the byte savings on CJK delivery. The crawl can also say in advance where the savings would fall, because the per-page slice counts and file sizes measured here show which hosts and scripts carry the most weight, so adoption can be read against its potential. The check itself must be stricter next time: this year we enumerated only the table tags carried by more than a thousand fonts, so a rarer tag would have been invisible, and next year the check should list every tag. To make this measurement next year, we would begin by running the July 2027 crawl through this year’s pipeline with full tag enumeration and compare IFT adoption to the measured zero established in this year’s results. That measurement would establish a clean year-on-year figure to continue clocking in future editions of the Web Almanac, but for a more granular sense of adoption rate, we could also pull a one-off measurement of IFT using a monthly HTTP Archive snapshot in the leadup to IFT’s debut.</p>
+<p><strong>How much web-font practice is chosen versus inherited?</strong> Preconnect hints and variable fonts reach pages through font services as readily as through the authors themselves, but our current queries from the HTTP Archive cannot tell the two apart. Attributing each hint and each variable font to its source, a service’s embed code or the author’s own markup, would let us read adoption as a choice or as an inheritance. That measurement requires an attribution step in the CSS parser and one query over the parsed stylesheets. Google’s own serving records for the CSS API would settle the variable-font half directly.</p>
+<p><strong>Who is counted in the crawl, and who does it miss?</strong> We now measure the crawl by declared page language and by country (and report the mix in Appendix B), but we have not yet broken the font findings out along either dimension. Doing so would let the hosting and script results be read for each language and region, and would extend to the markets this report could only estimate (China, Japan, Iran, Russia) via local-language sources. Top-level domains remain only a proxy for country of origin, and the likely undercount of mainland China needs a second source of sites that does not depend on Chrome’s reporting. For this measurement, we would need to join the language and country tables to every font query, build a second site list for the mainland, and perform at least a sample rerun of the HTTP Archive crawler from a vantage point outside the United States to show whether it changes which fonts a page serves.</p>
+<p><strong>What moved Google’s mobile share in 2023 and 2026?</strong> Google’s mobile series has two steps and we could not find a mechanism, so we declined to narrate it. A matched set of sites followed across the 2022 and 2023 crawls would separate a change in crawl composition from a change in the sites themselves, and would strengthen every trend in this report that crosses the 2023 enlargement. To make this measurement, we would need to run a panel of sites present in each crawl, which the root-page tables support, and about a week of query and analysis work. Google’s serving logs for the same month would confirm or rule out a change on the serving side.</p>
+<p><strong>Which scripts does a page actually receive?</strong> Counting distinct font files understates the share of scripts served in slices, which is the point of the Han finding in this year’s analysis. A better measure would count the characters of each script that a page receives after subsetting. What this measurement requires: a per-page character census built from the unicode-range rules and the files each page requests. That would be a heavier query than anything gathered for this year’s report, but the data is available.</p>
+<p><strong>How much self-hosting is first-party serving of the Google Fonts catalog?</strong> More than a third of self-hosted requests that carry a family name are for Google Fonts families, and that figure is the floor: build tools, CMS plugins and content-hashed bundles hide most of the rest. To properly measure self-hosting of Google Fonts (by market and over the 2022 to 2026 crawls) would tell us how far the catalog reaches beyond Google’s servers. That measurement requires matching on font metadata (family and version strings, table checksums) rather than URLs, plus a library of fingerprints for the common build outputs.</p>
+<p><strong>Where are the other floors in HTTP Archive font measurements?</strong> Figures derived from CSS can be treated as floors because the parser stops reading after @layer blocks and our extraction sets aside some stylesheets for size. Fixing the parser would turn those floors into measurements and restore comparability with earlier years. What it takes: a parser change in the HTTP Archive’s CSS pipeline and a re-run of the CSS queries for 2025 and 2026.</p>
+<p>Whether or not these additional measurements are made before the next Web Almanac, we can run this year’s query and analysis pipeline each July, using a claim-by-claim verification sheet, so that every figure in this report gains a trend line and the IFT baseline gets its first reading. That recurring study is the first item in the accompanying note.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The Web Almanac’s 2025 chapter on web fonts closed on themes of convergence and refinement.<sup id="fnref:56"><a class="footnote-ref" href="#fn:56">56</a></sup> The 2026 data sharpens that into three claims.</p>
+<ul>
+<li><strong>Web fonts are web infrastructure, and a major vehicle for new typographic capabilities.</strong> Variable fonts reached half of all pages this year, mostly because Google Fonts serves a variable file when a page asks for more than one weight, whether or not the author chose the format.</li>
+<li><strong>The web’s hardest font problem has been centralized, not solved.</strong> CJK scale, subsetting and variable delivery are now handled in practice by automation, visible wherever Noto Sans JP or Google’s generated CSS appears.</li>
+<li><strong>The decentralized alternative is coming with Incremental Font Transfer.</strong> IFT is unreleased and measures zero, while avar2 is effectively absent even though every major browser renders it. Upon the release of IFT, we can measure its impact with the same crawl data used in this year’s report.</li>
+</ul>
+<p>For the Latin-script commercial internet, web fonts are mature, reliable digital technologies whose affordances are only expanding through the development of new features. For the rest of the world’s writing systems, full typographic support is an unfinished project in plainer ways: beyond CJK, Arabic justification with kashida has been an open request in Mozilla’s tracker since 2002,<sup id="fnref:57"><a class="footnote-ref" href="#fn:57">57</a></sup> and an Armenian extension of Roboto has waited for a specialist since 2017.<sup id="fnref:58"><a class="footnote-ref" href="#fn:58">58</a></sup> For those readers, and for the megabyte tail that still finds its way into every crawl, the web is waiting on new infrastructure for web fonts while leaning on existing infrastructure for digital typography that’s visible throughout this year’s report.</p>
+<h2 id="appendix-a">Appendix A: Summary Statistics</h2>
+<ol>
+<li><strong>50%: mobile pages</strong> loading a variable font (48.7% desktop)</li>
+<li><strong>71%: desktop pages self-hosting</strong> at least one font</li>
+<li><strong>37%: desktop pages whose</strong> only <code>unicode-range</code> subsetting comes from Google’s generated CSS</li>
+<li><strong>0%: no measurable</strong> adoption of Incremental Font Transfer (one site’s opt-in, on ordinary WOFF2 files; <code>@supports</code> count: zero)</li>
+</ol>
+<h2 id="appendix-b">Appendix B: Methodology and Data Sources</h2>
+<p><strong>Crawl specifications:</strong> </p>
+<ul>
+<li>HTTP Archive, July 1, 2026, root pages only (11,628,567 desktop / 15,539,089 mobile), covering a set of sites popular with Chrome users. </li>
+<li>Font data come from font request records and the crawler’s parsed font metadata (table sizes, layout features, variation axes, character coverage).</li>
+<li>CSS data from the crawler’s parsed stylesheets, reduced to their font-relevant rules. </li>
+<li>Unless noted, page shares use all root pages as the denominator; format comparisons across years use distinct font URLs, with request-volume series labeled where used. </li>
+<li>Multi-year series come from the published spreadsheets of the Web Almanac fonts chapters (2019–2025), including the historical tables those spreadsheets carry for years without a chapter.</li>
+</ul>
+<p><strong>Known limits:</strong></p>
+<ul>
+<li>To keep the 2026 CSS extraction tractable, we set aside the crawl’s largest stylesheets, those above a size limit: 2.9% of stylesheets, present on 44% of pages. A separate full scan of those stylesheets measured what they contained, and the CSS figures are corrected accordingly, except where marked “at least”.</li>
+<li>Some CSS measures fell between 2025 and 2026 even after correction. Because the crawl’s CSS parser does not read rules after <code>@layer</code> blocks, a 2026 CSS figure is a floor; such a fall is therefore reported as a level, not a trend, while a rise (which the blind spot can only understate) is reported as a rise.</li>
+<li><code>@font-face</code> rules nested inside other at-rules are not counted, except in the IFT check.</li>
+<li>Script coverage is a per-file metric: a script counts when a file covers more than 5% of that script’s characters.</li>
+<li>Crawl composition, measured this year. Declared page language, from the html lang attribute: English is declared on 47.7% of desktop and 43.4% of mobile root pages, and 10.5% and 10.0% declare none. Latin-script languages account for about 76% of pages on both clients, Chinese, Japanese and Korean for 8.4% and 7.1%, Cyrillic-script languages for 3.1% and 4.2%, and Arabic-script and Indic-script languages together for 0.5% and 1.0%. The grouping by script is ours and approximate. By country, desktop hosts appear in the Chrome UX Report’s June 2026 lists for 236 country codes; the largest are the United States (11.3% of desktop root pages), Japan (4.2%), India (3.0%) and Brazil (2.6%), and China is 0.3%. A host can appear in several countries, so these shares do not sum to 100%. The crawl is international, but three in four root pages declare a Latin-script language, and findings in this report are not broken out by country or language.</li>
+<li>Host attribution for <code>unicode-range</code> uses exact host matching, so first-party usage is a floor.</li>
+<li><em>Self-hosted</em> means served from any host other than a recognized font service.</li>
+<li>The 2022 crawl was smaller (about 7.3 million desktop and 10.3 million mobile root pages, against about 12 million and 15 million-plus from 2023 on), so every comparison with 2022 carries that caveat, and comparisons with earlier years carry it more heavily: the 2011 reading in Figure 1 rests on about 17,000 desktop pages.</li>
+<li>The Google Fonts mobile series reads 51.5% in 2022, 46–47.5% in 2023–2025, and 51.9% in 2026, while desktop stays flat. The fall from the 2022 level coincides with the 2023 enlargement of the crawl, but the 2026 return coincides with no change we know of; the 2026 queries are unchanged in definition and ran on a materialized extract of the same crawl tables. We found no methodological cause for the return and make no claim about a mobile trend.</li>
+</ul>
+<p>Every figure is traced to its query, result table, and denominator in a claim-by-claim verification sheet, available with the queries.</p>
+<p>Beyond the July 2026 crawl, several passages draw on further sources, each kept with its queries or harvest scripts:</p>
+<ul>
+<li><strong>Hosting by domain and by tool:</strong> two queries over the July crawls of 2022–2026, one splitting hosting by top-level domain and one matching self-hosted font paths against the fingerprints of build tools and plugins. The denominator for both is root pages that request at least one font (a third query, which splits the self-hosted bucket by serving host, uses all root pages). A top-level domain is not a country; bundlers that rename files with content hashes hide most tools, so the tool shares are floors.</li>
+<li><strong>Google’s catalog among self-hosted families:</strong> the top 100 self-hosted families of the 2026 crawl matched by name against the Google Fonts catalog as of October 2026 (1,950 families). Unmatched and renamed families count as non-catalog, so the share is a floor.</li>
+<li><strong>Issue and bug trackers:</strong> all 4,501 issues in Google’s public google/fonts tracker, and every bug in Mozilla’s two text and font components (10,529), classified by script from labels and titles (spot-checked precision 92–98%). Chromium’s tracker offers no bulk export comparable to the Bugzilla APIs we harvested, and is not covered.</li>
+<li><strong>Developer discussion:</strong> yearly counts of Hacker News comments matching exact phrases, 2012–2026. The counts are small, so single years are noisy, and they are compared with each other rather than normalized.</li>
+<li><strong>Practitioner sources:</strong> quotations from developer forums, issue threads, foundry license terms and court records in their original languages, each checked against the fetched page; the report mostly paraphrases them; where it quotes, a footnote gives the source.</li>
+</ul>
+<p>The queries, the claim-by-claim verification sheet and the data tables behind each figure accompany this report. Links will be added at publication.</p>
+<h2 id="notes">Notes</h2>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>tats-u, comment of 16 September 2025 on “[css-fonts] system-ui behavior is undesired for some users,” w3c/csswg-drafts issue #3658, GitHub, <a href="https://github.com/w3c/csswg-drafts/issues/3658#issuecomment-3299209852">https://github.com/w3c/csswg-drafts/issues/3658#issuecomment-3299209852</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩︎</a></p>
+</li>
+<li id="fn:2">
+<p>Mozilla Bugzilla, bug 1237427, on Urdu letters rendered incorrectly in Urdu Wikipedia, filed 6 January 2016, status NEW as of 23 October 2026, <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1237427">https://bugzilla.mozilla.org/show_bug.cgi?id=1237427</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩︎</a></p>
+</li>
+<li id="fn:3">
+<p>HTTP Archive, “FAQ,” <a href="https://httparchive.org/faq">https://httparchive.org/faq</a>; Google Chrome, “Chrome UX Report: Methodology,” <a href="https://developer.chrome.com/docs/crux/methodology">https://developer.chrome.com/docs/crux/methodology</a>&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩︎</a></p>
+</li>
+<li id="fn:4">
+<p>HTTP Archive, “Web Almanac 2025: Methodology,” <a href="https://almanac.httparchive.org/en/2025/methodology">https://almanac.httparchive.org/en/2025/methodology</a> (the 2026 crawl’s location is not separately documented)&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩︎</a></p>
+</li>
+<li id="fn:5">
+<p>Bram Stein, “Fonts,” Web Almanac 2022, HTTP Archive, 26 September 2022, <a href="https://almanac.httparchive.org/en/2022/fonts">https://almanac.httparchive.org/en/2022/fonts</a>&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩︎</a></p>
+</li>
+<li id="fn:6">
+<p>Elementor, changelog entries for 3.28.0 (17 March 2025, local Google Fonts loading enabled by default) and 3.32.1 (16 September 2025, disabled by default), <a href="https://plugins.svn.wordpress.org/elementor/trunk/changelog.txt">https://plugins.svn.wordpress.org/elementor/trunk/changelog.txt</a>; Elementor, “Elementor 3.28 Developers Update,” <a href="https://developers.elementor.com/elementor-3-28-developers-update/">https://developers.elementor.com/elementor-3-28-developers-update/</a>&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩︎</a></p>
+</li>
+<li id="fn:7">
+<p>Chrome for Developers, “Gaining security and privacy by partitioning the cache,” 6 October 2020 (“Chrome will partition its HTTP cache starting in Chrome 86”), <a href="https://developer.chrome.com/blog/http-cache-partitioning">https://developer.chrome.com/blog/http-cache-partitioning</a>&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩︎</a></p>
+</li>
+<li id="fn:8">
+<p>Thomas Steiner, “[css-values-5] Proposal for a new &lt;request-url-modifier&gt; called &lt;cross-origin-storage&gt;,” w3c/csswg-drafts issue 14056, opened 16 June 2026, <a href="https://github.com/w3c/csswg-drafts/issues/14056">https://github.com/w3c/csswg-drafts/issues/14056</a>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">↩︎</a></p>
+</li>
+<li id="fn:9">
+<p>WordPress Themes Team, “Complying with GDPR when using Google Fonts,” make.wordpress.org, 18 June 2022, <a href="https://make.wordpress.org/themes/2022/06/18/complying-with-gdpr-when-using-google-fonts/">https://make.wordpress.org/themes/2022/06/18/complying-with-gdpr-when-using-google-fonts/</a>&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">↩︎</a></p>
+</li>
+<li id="fn:10">
+<p>Vercel, “Next.js 13,” 25 October 2022, <a href="https://nextjs.org/blog/next-13">https://nextjs.org/blog/next-13</a>&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">↩︎</a></p>
+</li>
+<li id="fn:11">
+<p>WordPress Core, “New Feature: Font Library,” make.wordpress.org, 14 March 2024, <a href="https://make.wordpress.org/core/2024/03/14/new-feature-font-library/">https://make.wordpress.org/core/2024/03/14/new-feature-font-library/</a>&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">↩︎</a></p>
+</li>
+<li id="fn:12">
+<p>Bunny Fonts, “Explore Faster &amp; GDPR friendly Fonts,” <a href="https://fonts.bunny.net/">https://fonts.bunny.net/</a> (accessed 23 October 2026)&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">↩︎</a></p>
+</li>
+<li id="fn:13">
+<p>rastikerdar/vazirmatn issue #105, comment of 2019 on cdnjs refusing requests from Iranian addresses, <a href="https://github.com/rastikerdar/vazirmatn/issues/105#issuecomment-508921290">https://github.com/rastikerdar/vazirmatn/issues/105#issuecomment-508921290</a>; a Persian WordPress publisher’s guide to serving fonts locally under sanctions, Virgool, 2026, <a href="https://virgool.io/pirapress">https://virgool.io/pirapress</a>&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">↩︎</a></p>
+</li>
+<li id="fn:14">
+<p>a web agency’s account of googlefonts.cn and the loli.net mirror, 22 October 2024, <a href="https://www.gsgundam.com/2024/2024-10-22-z13-google-fonts-mainland-boost/">https://www.gsgundam.com/2024/2024-10-22-z13-google-fonts-mainland-boost/</a>; ICP filing records for gstatic.cn, <a href="https://www.bone233.com/?p=572">https://www.bone233.com/?p=572</a>&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">↩︎</a></p>
+</li>
+<li id="fn:15">
+<p>LY Corporation, on publishing LINE Seed JP through Google Fonts, LY Corporation Tech Blog, 23 January 2026, <a href="https://techblog.lycorp.co.jp/ja/20260123a">https://techblog.lycorp.co.jp/ja/20260123a</a>&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">↩︎</a></p>
+</li>
+<li id="fn:16">
+<p>“Шрифтовые иски в РФ: 15,3 млн ₽ взысканий за 5 лет и как технически проверить свой сайт,” Habr, 14 May 2026, citing Kommersant, <a href="https://habr.com/ru/articles/1035362/">https://habr.com/ru/articles/1035362/</a>&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">↩︎</a></p>
+</li>
+<li id="fn:17">
+<p>Grilli Type, “EULA,” <a href="https://www.grillitype.com/eula">https://www.grillitype.com/eula</a>; Commercial Type, “End User License Agreement,” <a href="https://commercialtype.com/eula">https://commercialtype.com/eula</a>&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">↩︎</a></p>
+</li>
+<li id="fn:18">
+<p>Charles Berret, “Fonts,” Web Almanac 2025, HTTP Archive, <a href="https://almanac.httparchive.org/en/2025/fonts">https://almanac.httparchive.org/en/2025/fonts</a>&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">↩︎</a></p>
+</li>
+<li id="fn:19">
+<p>Bram Stein and Charles Berret, “Fonts,” Web Almanac 2024, HTTP Archive, <a href="https://almanac.httparchive.org/en/2024/fonts">https://almanac.httparchive.org/en/2024/fonts</a>&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">↩︎</a></p>
+</li>
+<li id="fn:20">
+<p>W3C CSS Working Group, “CSS Fonts Module Level 4,” Editor’s Draft, §4.5, <a href="https://drafts.csswg.org/css-fonts-4/#unicode-range-desc">https://drafts.csswg.org/css-fonts-4/#unicode-range-desc</a>&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">↩︎</a></p>
+</li>
+<li id="fn:21">
+<p>Zach Leatherman, “Fonts,” Web Almanac 2019, HTTP Archive, <a href="https://almanac.httparchive.org/en/2019/fonts">https://almanac.httparchive.org/en/2019/fonts</a>&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">↩︎</a></p>
+</li>
+<li id="fn:22">
+<p>googlefonts/glyphsets issue #68, comment of 8 September 2022, <a href="https://github.com/googlefonts/glyphsets/issues/68#issuecomment-1240986191">https://github.com/googlefonts/glyphsets/issues/68#issuecomment-1240986191</a>&#160;<a class="footnote-backref" href="#fnref:22" title="Jump back to footnote 22 in the text">↩︎</a></p>
+</li>
+<li id="fn:23">
+<p>google/fonts issue #10177, “Georgian ‘case’ feature stripped, breaking Mtavruli uppercase,” 2 February 2026, <a href="https://github.com/google/fonts/issues/10177">https://github.com/google/fonts/issues/10177</a>&#160;<a class="footnote-backref" href="#fnref:23" title="Jump back to footnote 23 in the text">↩︎</a></p>
+</li>
+<li id="fn:24">
+<p>aui/font-spider issue #1, 21 December 2014, <a href="https://github.com/aui/font-spider/issues/1">https://github.com/aui/font-spider/issues/1</a>; KonghaYao/cn-font-split, <a href="https://github.com/KonghaYao/cn-font-split">https://github.com/KonghaYao/cn-font-split</a>&#160;<a class="footnote-backref" href="#fnref:24" title="Jump back to footnote 24 in the text">↩︎</a></p>
+</li>
+<li id="fn:25">
+<p>The rows overlap because a page can declare several values: they sum to 92.9% of desktop pages, but only 62.7% declare any font-display in the stylesheets we could read. Of the rest, 20.3% have @font-face rules without font-display and 17.0% show no @font-face rule at all. Some of the 20.3% may declare font-display in stylesheets too large for our extraction (Appendix B); those stylesheets add font-display to at most 7.7% of desktop pages, so at least 12.6% declare none.&#160;<a class="footnote-backref" href="#fnref:25" title="Jump back to footnote 25 in the text">↩︎</a></p>
+</li>
+<li id="fn:26">
+<p>Katie Hempenius and Barry Pollard, “Best practices for fonts,” web.dev, updated 4 October 2022, <a href="https://web.dev/articles/font-best-practices">https://web.dev/articles/font-best-practices</a>; Google Fonts, “Material Symbols guide,” <a href="https://developers.google.com/fonts/docs/material_symbols">https://developers.google.com/fonts/docs/material_symbols</a>&#160;<a class="footnote-backref" href="#fnref:26" title="Jump back to footnote 26 in the text">↩︎</a></p>
+</li>
+<li id="fn:27">
+<p>web.dev, “Optimize web fonts,” Learn Performance, <a href="https://web.dev/learn/performance/optimize-web-fonts">https://web.dev/learn/performance/optimize-web-fonts</a>&#160;<a class="footnote-backref" href="#fnref:27" title="Jump back to footnote 27 in the text">↩︎</a></p>
+</li>
+<li id="fn:28">
+<p>Stein, “Fonts,” Web Almanac 2022, <a href="https://almanac.httparchive.org/en/2022/fonts">https://almanac.httparchive.org/en/2022/fonts</a>&#160;<a class="footnote-backref" href="#fnref:28" title="Jump back to footnote 28 in the text">↩︎</a></p>
+</li>
+<li id="fn:29">
+<p>W3C CSS Working Group, “CSS Fonts Module Level 4,” Editor’s Draft, font metrics override descriptors, <a href="https://drafts.csswg.org/css-fonts-4/#font-metrics-override-desc">https://drafts.csswg.org/css-fonts-4/#font-metrics-override-desc</a>&#160;<a class="footnote-backref" href="#fnref:29" title="Jump back to footnote 29 in the text">↩︎</a></p>
+</li>
+<li id="fn:30">
+<p>Vercel, “Font Module (next/font),” Next.js documentation (adjustFontFallback defaults to true), <a href="https://nextjs.org/docs/app/api-reference/components/font">https://nextjs.org/docs/app/api-reference/components/font</a>; “Framework tools for font fallbacks,” Chrome for Developers, updated 27 February 2023, <a href="https://developer.chrome.com/blog/framework-tools-font-fallback">https://developer.chrome.com/blog/framework-tools-font-fallback</a>&#160;<a class="footnote-backref" href="#fnref:30" title="Jump back to footnote 30 in the text">↩︎</a></p>
+</li>
+<li id="fn:31">
+<p>Raph Levien and Jason Pamental, “Fonts,” Web Almanac 2020, HTTP Archive, <a href="https://almanac.httparchive.org/en/2020/fonts">https://almanac.httparchive.org/en/2020/fonts</a>, which reports Google Fonts’ announcement of 17 November 2020&#160;<a class="footnote-backref" href="#fnref:31" title="Jump back to footnote 31 in the text">↩︎</a></p>
+</li>
+<li id="fn:32">
+<p>Bram Stein, “Web font anti-pattern: using local fonts,” 19 October 2015, <a href="https://bramstein.com/writing/web-font-anti-patterns-local-fonts.html">https://bramstein.com/writing/web-font-anti-patterns-local-fonts.html</a>&#160;<a class="footnote-backref" href="#fnref:32" title="Jump back to footnote 32 in the text">↩︎</a></p>
+</li>
+<li id="fn:33">
+<p>Katie Hempenius, “Improved font fallbacks,” Chrome for Developers, updated 10 February 2023, <a href="https://developer.chrome.com/blog/font-fallbacks">https://developer.chrome.com/blog/font-fallbacks</a>&#160;<a class="footnote-backref" href="#fnref:33" title="Jump back to footnote 33 in the text">↩︎</a></p>
+</li>
+<li id="fn:34">
+<p>SIL International, “SIL Open Font License,” version 1.1, <a href="https://openfontlicense.org/">https://openfontlicense.org/</a>; for metered terms: Indian Type Foundry, “Licensing” (page views), <a href="https://www.indiantypefoundry.com/licensing">https://www.indiantypefoundry.com/licensing</a>; Morisawa, TypeSquare web font plans (yearly page views), <a href="https://typesquare.com/service/web">https://typesquare.com/service/web</a>; Grilli Type, “EULA” (monthly visitors), <a href="https://www.grillitype.com/eula">https://www.grillitype.com/eula</a>&#160;<a class="footnote-backref" href="#fnref:34" title="Jump back to footnote 34 in the text">↩︎</a></p>
+</li>
+<li id="fn:35">
+<p>Indian Type Foundry, “Introducing Fontshare, a free fonts service making high-quality fonts accessible to all,” 2021, <a href="https://www.indiantypefoundry.com/news/introducing-fontshare">https://www.indiantypefoundry.com/news/introducing-fontshare</a>&#160;<a class="footnote-backref" href="#fnref:35" title="Jump back to footnote 35 in the text">↩︎</a></p>
+</li>
+<li id="fn:36">
+<p>5% of the 98,408 code points the classifier assigns to the Han script; see Appendix B. With a floor of 1,000 characters (5% of the script or 1,000, whichever is fewer), Han rises to 0.85% of font files on desktop (0.72% on mobile) and no other script changes; Han still trails Katakana, and still fewer than 1% of Noto Sans JP requests register as Han.  Thanks to Thomas Phinney for suggesting the floor to measure this figure.&#160;<a class="footnote-backref" href="#fnref:36" title="Jump back to footnote 36 in the text">↩︎</a></p>
+</li>
+<li id="fn:37">
+<p>Google Fonts CSS API response for Noto Sans JP (124 unicode-range slices), captured 30 September 2026, <a href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP">https://fonts.googleapis.com/css2?family=Noto+Sans+JP</a>&#160;<a class="footnote-backref" href="#fnref:37" title="Jump back to footnote 37 in the text">↩︎</a></p>
+</li>
+<li id="fn:38">
+<p>Harvest of every issue in the google/fonts tracker and every bug in Mozilla’s text and font components, classified by script; see Appendix B.&#160;<a class="footnote-backref" href="#fnref:38" title="Jump back to footnote 38 in the text">↩︎</a></p>
+</li>
+<li id="fn:39">
+<p>W3C Internationalization, “Arabic Script Gap Analysis,” <a href="https://www.w3.org/TR/alreq-gap/">https://www.w3.org/TR/alreq-gap/</a>, and “Devanagari Gap Analysis,” <a href="https://www.w3.org/TR/deva-gap/">https://www.w3.org/TR/deva-gap/</a>, among the language enablement gap analyses&#160;<a class="footnote-backref" href="#fnref:39" title="Jump back to footnote 39 in the text">↩︎</a></p>
+</li>
+<li id="fn:40">
+<p>rastikerdar/vazirmatn issue #198, 9 May 2021, <a href="https://github.com/rastikerdar/vazirmatn/issues/198">https://github.com/rastikerdar/vazirmatn/issues/198</a>&#160;<a class="footnote-backref" href="#fnref:40" title="Jump back to footnote 40 in the text">↩︎</a></p>
+</li>
+<li id="fn:41">
+<p>Hacker News comment counts, as in the earlier note on unicode-range; see Appendix B.&#160;<a class="footnote-backref" href="#fnref:41" title="Jump back to footnote 41 in the text">↩︎</a></p>
+</li>
+<li id="fn:42">
+<p>google/fonts, “Noto Sans JP 2.004” (variable), 4 May 2022, <a href="https://github.com/google/fonts/issues/4590">https://github.com/google/fonts/issues/4590</a>; Google Fonts, “CSS API v2,” <a href="https://developers.google.com/fonts/docs/css2">https://developers.google.com/fonts/docs/css2</a>&#160;<a class="footnote-backref" href="#fnref:42" title="Jump back to footnote 42 in the text">↩︎</a></p>
+</li>
+<li id="fn:43">
+<p>Google Fonts, “Material Symbols guide,” <a href="https://developers.google.com/fonts/docs/material_symbols">https://developers.google.com/fonts/docs/material_symbols</a>&#160;<a class="footnote-backref" href="#fnref:43" title="Jump back to footnote 43 in the text">↩︎</a></p>
+</li>
+<li id="fn:44">
+<p>Measurement: NotoSansJP[wght].ttf from the google/fonts repository (9.59 MB) compressed to WOFF2 is 4.35 MB.&#160;<a class="footnote-backref" href="#fnref:44" title="Jump back to footnote 44 in the text">↩︎</a></p>
+</li>
+<li id="fn:45">
+<p>W3C, “Incremental Font Transfer,” Candidate Recommendation Draft, 18 November 2025, §1, <a href="https://www.w3.org/TR/IFT/">https://www.w3.org/TR/IFT/</a>&#160;<a class="footnote-backref" href="#fnref:45" title="Jump back to footnote 45 in the text">↩︎</a></p>
+</li>
+<li id="fn:46">
+<p>W3C, “Progressive Font Enrichment: Evaluation Report,” Working Group Note, 15 October 2020, <a href="https://www.w3.org/TR/PFE-evaluation/">https://www.w3.org/TR/PFE-evaluation/</a>&#160;<a class="footnote-backref" href="#fnref:46" title="Jump back to footnote 46 in the text">↩︎</a></p>
+</li>
+<li id="fn:47">
+<p>Berret, “Fonts,” Web Almanac 2025, <a href="https://almanac.httparchive.org/en/2025/fonts">https://almanac.httparchive.org/en/2025/fonts</a>&#160;<a class="footnote-backref" href="#fnref:47" title="Jump back to footnote 47 in the text">↩︎</a></p>
+</li>
+<li id="fn:48">
+<p>W3C, “Incremental Font Transfer: publication history” (Candidate Recommendation Snapshot, 31 July 2025), <a href="https://www.w3.org/standards/history/IFT/">https://www.w3.org/standards/history/IFT/</a>; blink-dev, “Intent to Prototype: Incremental Font Transfer,” 28 April 2026, <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/3emvPjUOtaM">https://groups.google.com/a/chromium.org/g/blink-dev/c/3emvPjUOtaM</a>; Chrome Platform Status, “Incremental font transfer,” <a href="https://chromestatus.com/feature/5135917565214720">https://chromestatus.com/feature/5135917565214720</a>&#160;<a class="footnote-backref" href="#fnref:48" title="Jump back to footnote 48 in the text">↩︎</a></p>
+</li>
+<li id="fn:49">
+<p>Chromium issue 498722796, tracking Chrome’s implementation of Incremental Font Transfer, as of 30 October 2026, <a href="https://issues.chromium.org/issues/498722796">https://issues.chromium.org/issues/498722796</a>&#160;<a class="footnote-backref" href="#fnref:49" title="Jump back to footnote 49 in the text">↩︎</a></p>
+</li>
+<li id="fn:50">
+<p>Google Chrome, “Chrome 148 release notes,” 5 May 2026, <a href="https://developer.chrome.com/release-notes/148">https://developer.chrome.com/release-notes/148</a>; blink-dev, “Intent to Ship: avar2,” 24 March 2026, <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/VCQBQlxEaa8/m/mmgLkSBaAAAJ">https://groups.google.com/a/chromium.org/g/blink-dev/c/VCQBQlxEaa8/m/mmgLkSBaAAAJ</a>; for the other browsers, Chrome Platform Status, <a href="https://chromestatus.com/feature/5169590743203840">https://chromestatus.com/feature/5169590743203840</a>&#160;<a class="footnote-backref" href="#fnref:50" title="Jump back to footnote 50 in the text">↩︎</a></p>
+</li>
+<li id="fn:51">
+<p>googlefonts/amstelvar-avar2, <a href="https://github.com/googlefonts/amstelvar-avar2">https://github.com/googlefonts/amstelvar-avar2</a> (avar table of 58,318 bytes; authors’ measurement with fontTools)&#160;<a class="footnote-backref" href="#fnref:51" title="Jump back to footnote 51 in the text">↩︎</a></p>
+</li>
+<li id="fn:52">
+<p>fonttools/fonttools issue #4045, “[instancer] Implement avar2 partial-instancing,” 27 February 2026, <a href="https://github.com/fonttools/fonttools/issues/4045">https://github.com/fonttools/fonttools/issues/4045</a>; harfbuzz/harfbuzz issue #5767, “Avar2 instancing,” 28 February 2026, <a href="https://github.com/harfbuzz/harfbuzz/issues/5767#issuecomment-4986072450">https://github.com/harfbuzz/harfbuzz/issues/5767#issuecomment-4986072450</a>&#160;<a class="footnote-backref" href="#fnref:52" title="Jump back to footnote 52 in the text">↩︎</a></p>
+</li>
+<li id="fn:53">
+<p>w3c/ift-encoder, <a href="https://github.com/w3c/ift-encoder">https://github.com/w3c/ift-encoder</a>; googlefonts/fontations, <a href="https://github.com/googlefonts/fontations">https://github.com/googlefonts/fontations</a>; HarfBuzz, NEWS (“essential for Incremental Font Transfer (IFT)”), <a href="https://github.com/harfbuzz/harfbuzz/blob/main/NEWS">https://github.com/harfbuzz/harfbuzz/blob/main/NEWS</a>&#160;<a class="footnote-backref" href="#fnref:53" title="Jump back to footnote 53 in the text">↩︎</a></p>
+</li>
+<li id="fn:54">
+<p>Chris Lilley, “RFC 8081: The ‘font’ Top-Level Media Type,” IETF, February 2017, <a href="https://www.rfc-editor.org/rfc/rfc8081.html">https://www.rfc-editor.org/rfc/rfc8081.html</a>&#160;<a class="footnote-backref" href="#fnref:54" title="Jump back to footnote 54 in the text">↩︎</a></p>
+</li>
+<li id="fn:55">
+<p>web.dev, “Cumulative Layout Shift (CLS),” updated 12 April 2023, <a href="https://web.dev/articles/cls">https://web.dev/articles/cls</a>&#160;<a class="footnote-backref" href="#fnref:55" title="Jump back to footnote 55 in the text">↩︎</a></p>
+</li>
+<li id="fn:56">
+<p>Berret, “Fonts,” Web Almanac 2025, <a href="https://almanac.httparchive.org/en/2025/fonts">https://almanac.httparchive.org/en/2025/fonts</a>&#160;<a class="footnote-backref" href="#fnref:56" title="Jump back to footnote 56 in the text">↩︎</a></p>
+</li>
+<li id="fn:57">
+<p>Mozilla Bugzilla, bug 185600, “Arabic align=justify should use Tatweel (Kashida) characters,” filed 16 December 2002, status NEW as of 23 October 2026, <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=185600">https://bugzilla.mozilla.org/show_bug.cgi?id=185600</a>&#160;<a class="footnote-backref" href="#fnref:57" title="Jump back to footnote 57 in the text">↩︎</a></p>
+</li>
+<li id="fn:58">
+<p>google/fonts issue #1051, “Add Mardoto (Armenian design with Roboto Latin),” opened 15 June 2017; maintainer comment of 27 May 2025, <a href="https://github.com/google/fonts/issues/1051#issuecomment-2911348225">https://github.com/google/fonts/issues/1051#issuecomment-2911348225</a>&#160;<a class="footnote-backref" href="#fnref:58" title="Jump back to footnote 58 in the text">↩︎</a></p>
+</li>
+</ol>
+</div>
+</main>
+</div>
+
+<footer class="colophon">
+<div class="colophon-inner">
+<p><strong>Fonts on the Web in 2026</strong> · Charles Berret · Draft v10, October 27, 2026. Data from the HTTP Archive’s July 1, 2026 crawl; queries, data tables and the claim-by-claim verification sheet accompany the report.</p>
+<p>Set in Source Serif 4, IBM Plex Sans and IBM Plex Mono from Google Fonts, loaded with <code>preconnect</code> and <code>font-display: swap</code>, as the report recommends. Built with Jekyll. No JavaScript.</p>
+<p><a href="#top" class="to-top">Back to top ↑</a></p>
+</div>
+</footer>
+</body>
+</html>
