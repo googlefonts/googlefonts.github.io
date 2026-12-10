@@ -3,3 +3,4 @@
  - [Fonts Engineering Guides](https://rsheeter.github.io) - guides for software engineers working with fonts
  - [Harfbuzz Offset Overflow Resolution Algorithm](./harfbuzz_overflow_resolution.md)
  - [Google Fonts Onboarding Dashboard](https://google.github.io/fonts)
+ - [Web Fonts 2026 Report](https://googlefonts.github.io/2026-web-fonts)
