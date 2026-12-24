@@ -124,10 +124,6 @@ code {
 }
 .byline-author { font-weight: 600; }
 .byline-meta { color: var(--muted); }
-.byline-version {
-  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--red); border: 1px solid currentColor; border-radius: 2px; padding: 0.05rem 0.45rem;
-}
 
 /* summary statistics, styled like the charts' callouts */
 .stats {
@@ -171,17 +167,26 @@ code {
 .toc[open] summary::after { content: " –"; }
 .toc ol { list-style: none; padding: 0; margin: 0; }
 .toc-list { counter-reset: toc; }
-.toc-list > li { counter-increment: toc; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+/* chapters are bold with a hanging number; sections sit under them, lighter,
+   and white space rather than a rule separates one group from the next */
+.toc-list > li { counter-increment: toc; padding: 0.3rem 0; }
+.toc-list > li:has(> ol) { padding-bottom: 0.8rem; }
+.toc-list > li > a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: baseline; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; }
 .toc-list > li > a::before {
   content: counter(toc, decimal-leading-zero);
-  font-variant-numeric: tabular-nums; color: var(--muted);
-  font-size: 0.8em; margin-right: 0.6em;
+  font-variant-numeric: tabular-nums; font-weight: 400; color: var(--muted);
+  font-size: 0.8em; letter-spacing: 0;
 }
-.toc ol ol { padding: 0.25rem 0 0.15rem 1.85em; font-size: 0.875rem; }
-.toc ol ol li { padding: 0.15rem 0; }
+.toc ol ol { padding: 0.3rem 0 0 1.5rem; font-size: 0.8125rem; line-height: 1.3; }
+.toc ol ol li { padding: 0.14rem 0; }
+.toc ol ol a { color: var(--muted); }
+.toc li { text-wrap: balance; }
+/* the two appendices and the notes: back matter, set apart in regular weight */
+.toc-list > li:nth-last-child(-n+3) > a { font-weight: 400; }
+.toc-list > li:nth-last-child(3) { padding-top: 1.1rem; }
 .toc-full { display: none; }
 .toc a { color: var(--ink); text-decoration: none; }
-.toc a:hover { color: var(--blue); text-decoration: underline; }
+.toc a:hover, .toc ol ol a:hover { color: var(--blue); text-decoration: underline; }
 
 /* single column below 75rem: text column centred, figures a little wider */
 .prose > * { max-width: var(--measure); margin-left: auto; margin-right: auto; }
